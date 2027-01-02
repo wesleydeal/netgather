@@ -1,0 +1,13 @@
+[Unit]
+Description=NetGather Linux inventory check-in
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /usr/local/sbin/netgather-collector.py --config /etc/netgather/agent.env
+Nice=15
+IOSchedulingClass=idle
+NoNewPrivileges=true
+ProtectHome=read-only
+PrivateTmp=true

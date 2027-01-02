@@ -1,0 +1,2220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NetGather</title>
+<style>
+  @font-face {
+    font-family: "Figtree";
+    font-style: normal;
+    font-weight: 300 900;
+    font-display: swap;
+    src: url("data:font/woff2;base64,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") format("woff2");
+  }
+  :root,
+  [data-theme="sapphire"] {
+    --ng-accent: #1d56a5;
+    --ng-accent-2: #2d6bc4;
+    --ng-accent-deep: #133e7a;
+    --ng-accent-soft: #e3ecf8;
+    --ng-accent-border: #8eb0de;
+    --ng-accent-text: #154587;
+    --ng-surface: #ffffff;
+    --ng-surface-alt: #f5f7fa;
+    --ng-canvas: #fbfcfd;
+    --ng-sidebar: #ebebe7;
+    --ng-sidebar-hover: #dfdfd9;
+    --ng-sidebar-active: #d5dfed;
+    --ng-chrome: #f1f2f0;
+    --ng-border: #c5cbd3;
+    --ng-border-soft: #dfe3e8;
+    --ng-border-strong: #9ca7b5;
+    --ng-ink: #1e242b;
+    --ng-ink-2: #4b5563;
+    --ng-ink-3: #6b7280;
+    --ng-row-alt: #f6f8fa;
+    --ng-row-hover: #edf3fb;
+    --ng-row-sel: #d7e5f8;
+    --ng-btn-top: #ffffff;
+    --ng-btn-bot: #e9edf1;
+    --ng-ok: #1f8a4c;
+    --ng-ok-bg: #e8f5ed;
+    --ng-warn: #b4690e;
+    --ng-warn-bg: #fdf3e3;
+    --ng-bad: #b82d2d;
+    --ng-bad-bg: #fceaea;
+    --ng-shadow: 0 2px 6px rgba(15, 23, 42, .08);
+    --ng-shadow-pop: 0 6px 20px rgba(15, 23, 42, .18);
+  }
+  [data-theme="jamon"] {
+    --ng-accent: #8b2635;
+    --ng-accent-2: #a83445;
+    --ng-accent-deep: #661925;
+    --ng-accent-soft: #f7e6e8;
+    --ng-accent-border: #d49ca4;
+    --ng-accent-text: #741e2b;
+    --ng-sidebar-active: #ebd4d7;
+    --ng-row-hover: #f9eff0;
+    --ng-row-sel: #f0d7db;
+  }
+  [data-theme="pine"] {
+    --ng-accent: #1e5c45;
+    --ng-accent-2: #2b7a5d;
+    --ng-accent-deep: #144030;
+    --ng-accent-soft: #e4f2ec;
+    --ng-accent-border: #96c7b4;
+    --ng-accent-text: #164936;
+    --ng-sidebar-active: #d1e6dd;
+    --ng-row-hover: #edf6f2;
+    --ng-row-sel: #d1e8de;
+  }
+  [data-theme="carbon"] {
+    --ng-accent: #2c353f;
+    --ng-accent-2: #44505e;
+    --ng-accent-deep: #1b2128;
+    --ng-accent-soft: #e7eaee;
+    --ng-accent-border: #a5aeb8;
+    --ng-accent-text: #222a33;
+    --ng-sidebar-active: #d6dce3;
+    --ng-row-hover: #eff2f5;
+    --ng-row-sel: #d9e0e7;
+  }
+  [data-theme="infrared"] {
+    --ng-accent: #c84b31;
+    --ng-accent-2: #de6349;
+    --ng-accent-deep: #8f2d19;
+    --ng-accent-soft: #3a2320;
+    --ng-accent-border: #8c4b3f;
+    --ng-accent-text: #f3a18f;
+    --ng-surface: #1f2226;
+    --ng-surface-alt: #25292e;
+    --ng-canvas: #181a1e;
+    --ng-sidebar: #141619;
+    --ng-sidebar-hover: #21252a;
+    --ng-sidebar-active: #34211e;
+    --ng-chrome: #1c1f24;
+    --ng-border: #3a4048;
+    --ng-border-soft: #2c3138;
+    --ng-border-strong: #525b66;
+    --ng-ink: #e8ecf0;
+    --ng-ink-2: #b4bdc7;
+    --ng-ink-3: #85909d;
+    --ng-row-alt: #22262b;
+    --ng-row-hover: #2b2726;
+    --ng-row-sel: #442723;
+    --ng-btn-top: #2c3138;
+    --ng-btn-bot: #22262c;
+    --ng-ok: #4cc38a;
+    --ng-ok-bg: #183226;
+    --ng-warn: #f0a444;
+    --ng-warn-bg: #362815;
+    --ng-bad: #f06a6a;
+    --ng-bad-bg: #3b1d1d;
+    --ng-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+    --ng-shadow-pop: 0 8px 24px rgba(0, 0, 0, .55);
+  }
+  [data-theme="glacier"] {
+    --ng-accent: #2e7aa8;
+    --ng-accent-2: #4194c4;
+    --ng-accent-deep: #1e5678;
+    --ng-accent-soft: #1b2f3d;
+    --ng-accent-border: #407394;
+    --ng-accent-text: #8cd0f5;
+    --ng-surface: #1b2229;
+    --ng-surface-alt: #212932;
+    --ng-canvas: #14191f;
+    --ng-sidebar: #11161b;
+    --ng-sidebar-hover: #1d252e;
+    --ng-sidebar-active: #1c3140;
+    --ng-chrome: #181f26;
+    --ng-border: #33404d;
+    --ng-border-soft: #26313b;
+    --ng-border-strong: #495a6c;
+    --ng-ink: #e7eef4;
+    --ng-ink-2: #adbdcc;
+    --ng-ink-3: #7f92a3;
+    --ng-row-alt: #1e262e;
+    --ng-row-hover: #1e2e3b;
+    --ng-row-sel: #223d52;
+    --ng-btn-top: #27313b;
+    --ng-btn-bot: #1e262e;
+    --ng-ok: #4cc38a;
+    --ng-ok-bg: #173026;
+    --ng-warn: #f0b14d;
+    --ng-warn-bg: #352916;
+    --ng-bad: #f07272;
+    --ng-bad-bg: #381e20;
+    --ng-shadow: 0 2px 8px rgba(0, 0, 0, .38);
+    --ng-shadow-pop: 0 8px 24px rgba(0, 0, 0, .55);
+  }
+
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: "Figtree", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-size: 12.5px;
+    line-height: 1.4;
+    font-variant-numeric: tabular-nums;
+    color: var(--ng-ink);
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea {
+    font: inherit;
+    color: inherit;
+  }
+
+  /* Outer application shell */
+  .ng-shell {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid var(--ng-border);
+    border-radius: 3px;
+    background: var(--ng-canvas);
+    color: var(--ng-ink);
+    box-shadow: var(--ng-shadow);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* Clean classic split-stop glossy gradient header (no pattern/flourish) */
+  .ng-geo {
+    --base: color-mix(in srgb, var(--ng-accent-deep) 55%, var(--ng-accent));
+    background: linear-gradient(to bottom,
+      color-mix(in srgb, var(--base), white 18%),
+      color-mix(in srgb, var(--base), white 10%) 50%,
+      var(--base) 50%, var(--ng-accent-deep));
+    box-shadow: inset 0 1px #ffffff85, inset 0 -1px #0005,
+                inset 0 0 0 1px #0002;
+    text-shadow: 0 1px #0005;
+  }
+
+  /* Body split: sidebar + main workspace */
+  .ng-shell.ng-standalone {
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: none;
+    box-shadow: none;
+  }
+  .ng-body {
+    display: grid;
+    grid-template-columns: 190px minmax(0, 1fr);
+    height: 626px;
+  }
+  @media (min-width: 980px) {
+    .ng-body { grid-template-columns: 222px minmax(0, 1fr); height: 660px; }
+    .ng-search { width: 210px; }
+    .td-clip { max-width: 220px; }
+  }
+  @media (min-width: 1260px) {
+    .ng-body { grid-template-columns: 244px minmax(0, 1fr); }
+    .ng-search { width: 250px; }
+    .ng-tree-item { padding: 3.5px 10px 3.5px 12px; font-size: 12px; }
+    .ng-tree-item.indent { padding-left: 22px; }
+    .ng-tree-hdr { padding: 5px 10px 2px; font-size: 10px; }
+    table.ng-grid { font-size: 12px; }
+    table.ng-grid thead th { padding: 5.5px 8px; font-size: 11.5px; }
+    table.ng-grid td { padding: 5px 8px; }
+    table.ng-kv { font-size: 12px; }
+    table.ng-kv th, table.ng-kv td { padding: 5px 10px; }
+    .ng-btn { height: 26px; padding: 0 10px; font-size: 12px; }
+    .ng-search, .ng-input, .ng-select { height: 26px; font-size: 12px; }
+    .ng-crumb { font-size: 13px; }
+    .ng-topbar { padding: 7px 12px; }
+    .ng-preview-bar { padding: 6px 12px; font-size: 12px; }
+    .ng-statusbar { padding: 4px 12px; font-size: 11px; }
+    .td-clip { max-width: 280px; }
+  }
+  @media (max-width: 600px) {
+    .ng-body { grid-template-columns: 1fr; height: auto; }
+    .ng-sidebar { max-height: 210px; border-right: none; border-bottom: 1px solid var(--ng-border); }
+    .ng-workspace { min-height: 440px; }
+  }
+
+  /* Sidebar */
+  .ng-sidebar {
+    background: var(--ng-sidebar);
+    border-right: 1px solid var(--ng-border);
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    position: relative;
+  }
+  .ng-brand {
+    color: #fff;
+    padding: 8px 10px 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-bottom: 1px solid var(--ng-accent-deep);
+    flex-shrink: 0;
+  }
+  .ng-brand-mark {
+    width: 22px;
+    height: 22px;
+    border-radius: 3px;
+    background: rgba(255,255,255,.16);
+    border: 1px solid rgba(255,255,255,.32);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .ng-brand-title {
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+  }
+  .ng-brand-sub {
+    font-size: 10px;
+    opacity: .82;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .ng-tree-filter {
+    padding: 6px;
+    border-bottom: 1px solid var(--ng-border-soft);
+    background: var(--ng-chrome);
+    flex-shrink: 0;
+  }
+  .ng-input {
+    width: 100%;
+    height: 24px;
+    padding: 0 7px;
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    background: var(--ng-surface);
+    color: var(--ng-ink);
+    font-size: 11.5px;
+    outline: none;
+  }
+  .ng-input:focus {
+    border-color: var(--ng-accent);
+    box-shadow: 0 0 0 1px var(--ng-accent-border);
+  }
+  .ng-tree {
+    flex: 1;
+    overflow-y: auto;
+    padding: 5px 0 8px;
+    min-height: 0;
+  }
+  .ng-tree-group {
+    margin-bottom: 1px;
+  }
+  .ng-tree-hdr {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 3px 8px 2px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+    color: var(--ng-ink-3);
+  }
+  .ng-tree-hdr:hover { color: var(--ng-ink); background: var(--ng-sidebar-hover); }
+  .ng-tree-hdr .chev {
+    width: 12px;
+    height: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .12s ease;
+    flex-shrink: 0;
+  }
+  .ng-tree-hdr .chev svg { width: 11px; height: 11px; }
+  .ng-tree-group.collapsed .ng-tree-hdr .chev { transform: rotate(-90deg); }
+  .th-inner { display: inline-flex; align-items: center; gap: 3px; }
+  .th-sort { display: inline-flex; align-items: center; width: 11px; height: 11px; color: var(--ng-accent-text); }
+  .th-sort svg { width: 11px; height: 11px; }
+  .ng-ico-end { display: inline-flex; align-items: center; color: var(--ng-ink-3); flex-shrink: 0; }
+  .ng-ico-end svg { width: 12px; height: 12px; }
+  .ng-btn-card:hover .ng-ico-end { color: var(--ng-accent-text); }
+  .ng-pill-link { display: inline-flex; align-items: center; gap: 2px; }
+  .ng-pill-link svg { width: 11px; height: 11px; }
+  .ng-panel-hdr-btn { display: inline-flex; align-items: center; gap: 4px; }
+  .ng-panel-hdr-btn svg { width: 11px; height: 11px; }
+  .ng-scope-dot { width: 5px; height: 5px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .ng-tree-group.collapsed .ng-tree-children { display: none; }
+  .ng-tree-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    border: none;
+    border-left: 3px solid transparent;
+    background: transparent;
+    padding: 2.5px 8px 2.5px 10px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 11px;
+    color: var(--ng-ink);
+    white-space: nowrap;
+  }
+  .ng-tree-item.indent { padding-left: 19px; }
+  .ng-tree-item:hover { background: var(--ng-sidebar-hover); }
+  .ng-tree-item.active {
+    background: var(--ng-sidebar-active);
+    border-left-color: var(--ng-accent);
+    color: var(--ng-accent-text);
+    font-weight: 600;
+  }
+  .ng-tree-item svg { width: 13px; height: 13px; flex-shrink: 0; opacity: .82; }
+  .ng-tree-item.active svg { opacity: 1; color: var(--ng-accent); }
+  .ng-tree-label { flex: 1; overflow: hidden; text-overflow: ellipsis; }
+  .ng-tree-count {
+    font-size: 10.5px;
+    color: var(--ng-ink-3);
+    font-variant-numeric: tabular-nums;
+  }
+  .ng-tree-item.active .ng-tree-count { color: var(--ng-accent-text); }
+  .ng-tree-count.warn { color: var(--ng-warn); font-weight: 600; }
+  .ng-tree-count.bad { color: var(--ng-bad); font-weight: 600; }
+
+  .ng-sidebar-foot {
+    border-top: 1px solid var(--ng-border);
+    padding: 5px 6px;
+    background: var(--ng-chrome);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .ng-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 22px;
+    padding: 0 7px;
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--ng-btn-top), var(--ng-btn-bot));
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--ng-ink);
+  }
+  .ng-theme-btn:hover { border-color: var(--ng-accent); }
+  .ng-swatch {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: var(--ng-accent);
+    border: 1px solid rgba(0,0,0,.22);
+    display: inline-block;
+  }
+  .ng-user-chip {
+    font-size: 10px;
+    color: var(--ng-ink-3);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Theme popover (echoes wesley.deal bottom-left switcher) */
+  .ng-theme-pop {
+    position: absolute;
+    left: 6px;
+    bottom: 36px;
+    width: 214px;
+    background: var(--ng-surface);
+    border: 1px solid var(--ng-border-strong);
+    border-radius: 3px;
+    box-shadow: var(--ng-shadow-pop);
+    z-index: 30;
+    overflow: hidden;
+    display: none;
+  }
+  .ng-theme-pop.open { display: block; }
+  .ng-theme-pop-hdr {
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 8px;
+  }
+  .ng-theme-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 5px;
+  }
+  .ng-theme-col-hdr {
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    color: var(--ng-ink-3);
+    padding: 2px 6px 4px;
+  }
+  .ng-theme-col:first-child {
+    border-right: 1px solid var(--ng-border-soft);
+    padding-right: 3px;
+  }
+  .ng-theme-col:last-child { padding-left: 3px; }
+  .ng-theme-opt {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    border-radius: 2px;
+    cursor: pointer;
+    font-size: 11px;
+    text-align: left;
+    color: var(--ng-ink);
+  }
+  .ng-theme-opt:hover { background: var(--ng-row-hover); }
+  .ng-theme-opt.active { background: var(--ng-accent); color: #fff; font-weight: 600; }
+  .ng-theme-dot {
+    width: 11px; height: 11px; border-radius: 50%;
+    border: 1px solid rgba(0,0,0,.22);
+    flex-shrink: 0;
+  }
+
+  /* Main Workspace */
+  .ng-workspace {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 0;
+    background: var(--ng-canvas);
+  }
+  .ng-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 10px;
+    background: var(--ng-chrome);
+    border-bottom: 1px solid var(--ng-border);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+  .ng-crumb {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-width: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ng-ink);
+  }
+  .ng-crumb-muted { color: var(--ng-ink-3); font-weight: 500; }
+  .ng-crumb-badge {
+    font-size: 10px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 2px;
+    background: var(--ng-accent-soft);
+    color: var(--ng-accent-text);
+    border: 1px solid var(--ng-accent-border);
+    font-variant-numeric: tabular-nums;
+  }
+  .ng-toolbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+  }
+  .ng-search {
+    width: 165px;
+    height: 24px;
+    padding: 0 7px 0 22px;
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    background: var(--ng-surface);
+    color: var(--ng-ink);
+    font-size: 11.5px;
+    outline: none;
+  }
+  .ng-search:focus { border-color: var(--ng-accent); box-shadow: 0 0 0 1px var(--ng-accent-border); }
+  .ng-search-wrap { position: relative; display: flex; align-items: center; }
+  .ng-search-wrap svg {
+    position: absolute; left: 6px; width: 12px; height: 12px; color: var(--ng-ink-3); pointer-events: none;
+  }
+  .ng-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 24px;
+    padding: 0 8px;
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    background: linear-gradient(180deg, var(--ng-btn-top), var(--ng-btn-bot));
+    color: var(--ng-ink);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .ng-btn:hover:not(:disabled) { border-color: var(--ng-accent); color: var(--ng-accent-text); }
+  .ng-btn:disabled { opacity: .48; cursor: default; }
+  .ng-btn.primary {
+    border-color: var(--ng-accent-deep);
+    background: linear-gradient(180deg, var(--ng-accent-2), var(--ng-accent));
+    color: #fff;
+  }
+  .ng-btn.primary:hover:not(:disabled) { filter: brightness(1.06); color: #fff; }
+  .ng-btn.active {
+    border-color: var(--ng-accent);
+    background: var(--ng-accent-soft);
+    color: var(--ng-accent-text);
+    font-weight: 600;
+  }
+  .ng-btn svg { width: 12px; height: 12px; flex-shrink: 0; }
+
+  /* Content scroll container */
+  .ng-content {
+    flex: 1;
+    overflow: auto;
+    min-height: 0;
+    padding: 0;
+  }
+  .ng-pad { padding: 10px; }
+
+  /* Classic framed panel with sapphire header (wesley.deal + HPE switch) */
+  .ng-panel {
+    background: var(--ng-surface);
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    box-shadow: var(--ng-shadow);
+    margin-bottom: 10px;
+    overflow: hidden;
+  }
+  .ng-panel-hdr {
+    color: #fff;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .ng-panel-hdr-sub {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: .88;
+  }
+  .ng-panel-hdr-btn {
+    height: 19px;
+    padding: 0 6px;
+    font-size: 10px;
+    border-radius: 2px;
+    border: 1px solid rgba(255,255,255,.45);
+    background: rgba(255,255,255,.16);
+    color: #fff;
+    cursor: pointer;
+  }
+  .ng-panel-hdr-btn:hover { background: rgba(255,255,255,.28); }
+  .ng-panel-body { padding: 8px 9px; }
+
+  /* Section heading with trailing hairline (wesley.deal signature) */
+  .ng-sec-hdr {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 6px;
+    font-size: 10.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ng-accent-text);
+  }
+  .ng-sec-hdr::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--ng-border-soft);
+  }
+  .ng-sec-hdr:first-child { margin-top: 0; }
+
+  /* Dense PDQ-style data table */
+  .ng-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--ng-surface);
+  }
+  table.ng-grid {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+  }
+  table.ng-grid thead th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: linear-gradient(180deg, var(--ng-surface-alt), var(--ng-chrome));
+    border-bottom: 1px solid var(--ng-border);
+    border-right: 1px solid var(--ng-border-soft);
+    padding: 4.5px 5px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 11px;
+    color: var(--ng-ink-2);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+  }
+  table.ng-grid thead th:hover { color: var(--ng-accent-text); }
+  table.ng-grid thead th.nosort { cursor: default; }
+  table.ng-grid thead th:last-child { border-right: none; }
+  table.ng-grid tbody tr {
+    border-bottom: 1px solid var(--ng-border-soft);
+    cursor: pointer;
+  }
+  table.ng-grid tbody tr:nth-child(even) { background: var(--ng-row-alt); }
+  table.ng-grid tbody tr:hover { background: var(--ng-row-hover); }
+  table.ng-grid tbody tr.selected { background: var(--ng-row-sel); }
+  table.ng-grid td {
+    padding: 3.5px 5px;
+    white-space: nowrap;
+    border-right: 1px solid var(--ng-border-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .td-clip {
+    max-width: 132px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  table.ng-grid td:last-child { border-right: none; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; font-variant-numeric: tabular-nums; }
+
+  /* Status dot & pills */
+  .dot {
+    display: inline-block;
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+  }
+  .dot.active { background: var(--ng-ok); }
+  .dot.stale { background: var(--ng-warn); }
+  .dot.missing { background: var(--ng-bad); }
+  .dot.retired { background: var(--ng-ink-3); }
+
+  .pill {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 0 5px;
+    border-radius: 2px;
+    border: 1px solid var(--ng-border);
+    background: var(--ng-surface-alt);
+    color: var(--ng-ink-2);
+    line-height: 16px;
+  }
+  .pill.ok { color: var(--ng-ok); background: var(--ng-ok-bg); border-color: color-mix(in srgb, var(--ng-ok) 35%, transparent); }
+  .pill.warn { color: var(--ng-warn); background: var(--ng-warn-bg); border-color: color-mix(in srgb, var(--ng-warn) 35%, transparent); }
+  .pill.bad { color: var(--ng-bad); background: var(--ng-bad-bg); border-color: color-mix(in srgb, var(--ng-bad) 35%, transparent); }
+  .pill.accent { color: var(--ng-accent-text); background: var(--ng-accent-soft); border-color: var(--ng-accent-border); }
+
+  .host-cell { display: inline-flex; align-items: center; gap: 5px; font-weight: 600; }
+  .host-cell svg { width: 13px; height: 13px; color: var(--ng-accent-text); flex-shrink: 0; }
+
+  /* Bottom quick-inspector strip inside Devices view */
+  .ng-preview-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 9px;
+    background: var(--ng-surface);
+    border-top: 1px solid var(--ng-border);
+    font-size: 11px;
+    flex-wrap: nowrap;
+    flex-shrink: 0;
+    min-width: 0;
+  }
+  .ng-preview-items {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+  .ng-preview-kv { display: inline-flex; align-items: center; gap: 3px; color: var(--ng-ink-2); flex-shrink: 0; }
+  .ng-preview-kv strong { color: var(--ng-ink); font-weight: 600; }
+  @media (max-width: 820px) {
+    .ng-preview-hide-sm { display: none; }
+  }
+
+  /* Status bar (PDQ signature) */
+  .ng-statusbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 10px;
+    background: var(--ng-chrome);
+    border-top: 1px solid var(--ng-border);
+    font-size: 10.5px;
+    color: var(--ng-ink-2);
+    flex-wrap: wrap;
+    flex-shrink: 0;
+  }
+
+  /* Overview grids */
+  .ng-kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 7px;
+  }
+  @media (max-width: 680px) { .ng-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ng-kpi {
+    background: var(--ng-surface);
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    padding: 7px 9px;
+    cursor: pointer;
+    text-align: left;
+    box-shadow: 0 1px 2px rgba(15,23,42,.04);
+  }
+  .ng-kpi:hover { border-color: var(--ng-accent); }
+  .ng-kpi-label { font-size: 10.5px; color: var(--ng-ink-3); font-weight: 600; }
+  .ng-kpi-val { font-size: 20px; font-weight: 700; line-height: 1.25; font-variant-numeric: tabular-nums; margin-top: 1px; }
+  .ng-kpi-sub { font-size: 10px; color: var(--ng-ink-3); }
+
+  .ng-btn-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  @media (max-width: 680px) { .ng-btn-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .ng-btn-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 9px;
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    background: var(--ng-surface);
+    cursor: pointer;
+    text-align: left;
+    color: var(--ng-ink);
+  }
+  .ng-btn-card:hover { border-color: var(--ng-accent); color: var(--ng-accent-text); }
+  .ng-btn-card-left { display: flex; align-items: center; gap: 6px; min-width: 0; font-weight: 600; font-size: 11.5px; }
+  .ng-btn-card svg { width: 14px; height: 14px; color: var(--ng-accent); flex-shrink: 0; }
+
+  .ng-two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 9px;
+  }
+  @media (max-width: 760px) { .ng-two-col { grid-template-columns: 1fr; } }
+
+  /* HPE-style hairline key-value table */
+  table.ng-kv { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+  table.ng-kv tr { border-bottom: 1px solid var(--ng-border-soft); }
+  table.ng-kv tr:last-child { border-bottom: none; }
+  table.ng-kv th {
+    width: 38%;
+    padding: 4px 8px;
+    text-align: left;
+    font-weight: 600;
+    color: var(--ng-ink-2);
+    background: var(--ng-surface-alt);
+    border-right: 1px solid var(--ng-border-soft);
+    white-space: nowrap;
+  }
+  table.ng-kv td {
+    padding: 4px 8px;
+    color: var(--ng-ink);
+    word-break: break-word;
+  }
+
+  /* Bar helper */
+  .ng-bar-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; font-size: 11px; }
+  .ng-bar-row:last-child { margin-bottom: 0; }
+  .ng-bar-lbl { width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ng-ink-2); }
+  .ng-bar-track { flex: 1; height: 10px; background: var(--ng-surface-alt); border: 1px solid var(--ng-border-soft); border-radius: 1px; overflow: hidden; }
+  .ng-bar-fill { height: 100%; background: var(--ng-accent); }
+  .ng-bar-num { width: 32px; text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+
+  /* Inline metadata form */
+  .ng-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+  .ng-field label { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; color: var(--ng-ink-3); margin-bottom: 2px; }
+  .ng-field.full { grid-column: 1 / -1; }
+  .ng-select, .ng-textarea {
+    width: 100%;
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    background: var(--ng-surface);
+    color: var(--ng-ink);
+    font-size: 11.5px;
+    padding: 3px 6px;
+  }
+  .ng-select { height: 24px; }
+  .ng-textarea { min-height: 44px; resize: vertical; }
+
+  /* Sub-tabs */
+  .ng-tabs {
+    display: flex;
+    gap: 2px;
+    border-bottom: 1px solid var(--ng-border);
+    background: var(--ng-chrome);
+    padding: 4px 10px 0;
+    flex-wrap: wrap;
+  }
+  .ng-tab {
+    border: 1px solid transparent;
+    border-bottom: none;
+    background: transparent;
+    padding: 4px 9px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ng-ink-2);
+    cursor: pointer;
+    border-radius: 2px 2px 0 0;
+    margin-bottom: -1px;
+  }
+  .ng-tab:hover { color: var(--ng-ink); }
+  .ng-tab.active {
+    background: var(--ng-surface);
+    border-color: var(--ng-border);
+    border-bottom-color: var(--ng-surface);
+    color: var(--ng-accent-text);
+    font-weight: 700;
+  }
+
+  /* Chassis SVG port matrix (HPE ArubaOS-switch nod) */
+  .ng-chassis {
+    background: var(--ng-surface-alt);
+    border: 1px solid var(--ng-border);
+    border-radius: 2px;
+    padding: 8px;
+    overflow-x: auto;
+  }
+  .ng-port { cursor: pointer; }
+  .ng-port rect.jack { stroke: #4b5563; stroke-width: 1; }
+  .ng-port:hover rect.jack { stroke: var(--ng-accent); stroke-width: 2; }
+  .ng-port.selected rect.jack { stroke: var(--ng-ink); stroke-width: 3; }
+  .ng-legend { display: flex; gap: 12px; font-size: 10.5px; color: var(--ng-ink-2); margin-top: 6px; flex-wrap: wrap; }
+  .ng-legend span { display: inline-flex; align-items: center; gap: 4px; }
+  .ng-lbox { width: 10px; height: 10px; border: 1px solid #4b5563; display: inline-block; }
+
+  .ng-toast {
+    position: absolute;
+    right: 12px;
+    bottom: 30px;
+    background: var(--ng-accent-deep);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: var(--ng-shadow-pop);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .16s ease;
+    z-index: 40;
+  }
+  .ng-toast.show { opacity: 1; }
+
+  .ng-empty {
+    padding: 28px 14px;
+    text-align: center;
+    color: var(--ng-ink-3);
+    font-size: 12px;
+  }
+  .ng-panel-hdr-sub, .ng-brand-sub { opacity: 1; font-size: 11px; }
+  .ng-btn.primary { background: var(--ng-accent-deep); }
+  .ng-toolbar-actions { flex-wrap: wrap; }
+  .ng-crumb { overflow-wrap: anywhere; }
+  table.ng-grid tr.selected td:first-child { box-shadow: inset 3px 0 var(--ng-accent-text); }
+  table.ng-grid tr.same-app td:first-child { padding-left: 18px; color: var(--ng-ink-2); }
+  :focus-visible { outline: 2px solid var(--ng-accent-text); outline-offset: -2px; }
+  .ng-panel-hdr { flex-wrap: wrap; }
+</style>
+</head>
+<body>
+<div class="ng-shell" id="app" data-theme="sapphire">
+  <div class="ng-body">
+    <!-- Left Collection Tree Sidebar -->
+    <aside class="ng-sidebar">
+      <div class="ng-brand ng-geo">
+        <div class="ng-brand-mark" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6">
+            <rect x="2" y="2.5" width="12" height="8" rx="1"/>
+            <path d="M5.5 13.5h5M8 10.5v3"/>
+            <circle cx="8" cy="6.5" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div style="min-width:0">
+          <div class="ng-brand-title">NetGather</div>
+          <div class="ng-brand-sub">inventory.example.local</div>
+        </div>
+      </div>
+
+      <div class="ng-tree-filter">
+        <input class="ng-input" id="treeFilter" type="search" placeholder="Filter collections…" aria-label="Filter collections">
+      </div>
+
+      <nav class="ng-tree" id="treeNav" aria-label="Collections"></nav>
+
+      <!-- Theme Switcher Popover -->
+      <div class="ng-theme-pop" id="themePop" role="menu" aria-label="Select theme">
+        <div class="ng-theme-pop-hdr ng-geo">Theme</div>
+        <div class="ng-theme-grid">
+          <div class="ng-theme-col">
+            <div class="ng-theme-col-hdr">LIGHT</div>
+            <button class="ng-theme-opt" data-theme-val="sapphire"><span class="ng-theme-dot" style="background:#1d56a5"></span>Sapphire</button>
+            <button class="ng-theme-opt" data-theme-val="jamon"><span class="ng-theme-dot" style="background:#8b2635"></span>Jamón</button>
+            <button class="ng-theme-opt" data-theme-val="pine"><span class="ng-theme-dot" style="background:#1e5c45"></span>Pine</button>
+            <button class="ng-theme-opt" data-theme-val="carbon"><span class="ng-theme-dot" style="background:#2c353f"></span>Carbon</button>
+          </div>
+          <div class="ng-theme-col">
+            <div class="ng-theme-col-hdr">DARK</div>
+            <button class="ng-theme-opt" data-theme-val="infrared"><span class="ng-theme-dot" style="background:#c84b31"></span>Infrared</button>
+            <button class="ng-theme-opt" data-theme-val="glacier"><span class="ng-theme-dot" style="background:#2e7aa8"></span>Glacier</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ng-sidebar-foot">
+        <button class="ng-theme-btn" id="themeBtn" type="button" title="Change theme">
+          <span class="ng-swatch"></span>
+          <span id="themeName">Sapphire</span>
+        </button>
+        <span class="ng-user-chip" title="Signed in via SSO">admin@example.org</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="ng-workspace">
+      <header class="ng-topbar" id="topbar"></header>
+      <div class="ng-content" id="content"></div>
+      <div class="ng-preview-bar" id="previewBar" style="display:none"></div>
+    </main>
+  </div>
+
+  <!-- Bottom Status Bar -->
+  <footer class="ng-statusbar" id="statusbar"></footer>
+  <div class="ng-toast" id="toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+  // ---- Synthetic Dataset (no real school hostnames, serials, or user data) ----
+  const now = new Date("2026-12-28T13:10:00Z").getTime();
+  const minAgo = m => new Date(now - m * 60000).toISOString();
+  const hrAgo = h => new Date(now - h * 3600000).toISOString();
+  const dayAgo = d => new Date(now - d * 86400000).toISOString();
+
+  const devices = [
+    {
+      id: "dev-01", hostname: "HS-LAB-01", domain: "example.local", role: "lab", roleOverride: null,
+      status: "active", lastSeen: minAgo(6), firstSeen: "2024-08-19", lastBoot: dayAgo(1.2),
+      model: "OptiBox 7000 SFF", mfg: "ExampleCorp", serial: "EX-7000-011", uuid: "4c4c4544-0001-3010-8034-c2c04f323301",
+      bios: "1.14.0", cpu: "Core i5-12500 (6C/12T)", ramGB: 16, dimms: [{slot:"DIMM1",size:"8 GiB",pn:"EM8G-DDR4"},{slot:"DIMM2",size:"8 GiB",pn:"EM8G-DDR4"}],
+      diskModel: "ExampleNVMe 512GB", diskTotalGB: 476, diskFreeGB: 291, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "24H2", osBuild: "26100", license: "Licensed (KMS)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5049622", lastKBDate: "2026-12-12", timeSource: "dc01.example.local", timeOffsetMs: 9.4, timeSyncOk: true,
+      ip: "10.10.20.41/24", mac: "02:00:00:10:20:41", wifiMac: "02:00:00:10:21:41", gateway: "10.10.20.1", dhcp: "10.10.1.10",
+      building: "High School", subnet: "VLAN 20 — HS Labs", room: "HS 214", switchPort: "SW-HS-MDF-1 · A3 (VLAN 20)", ap: null,
+      primaryUser: "EXAMPLE\\mchen", primaryOverride: null, currentUser: "EXAMPLE\\mchen",
+      owner: "", notes: "Shared engineering lab workstation.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\mchen",lastUse:"2026-12-28",logons:18,ignored:false},{u:"EXAMPLE\\rpatel",lastUse:"2026-12-22",logons:7,ignored:false},{u:"LocalAdmin",lastUse:"2026-11-30",logons:1,ignored:true}],
+      updates: [{kb:"KB5049622",d:"2026-12-12"},{kb:"KB5048667",d:"2026-12-08"},{kb:"KB5046617",d:"2026-11-14"}],
+      software: [
+        {name:"Google Chrome",ver:"131.0.6778.205",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Microsoft 365 Apps",ver:"16.0.18324",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Visual Studio Code",ver:"1.96.2",pub:"Microsoft",arch:"x64",scope:"user",user:"EXAMPLE\\mchen",comp:false},
+        {name:"VLC media player",ver:"3.0.21",pub:"VideoLAN",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"VC++ 2022 Redistributable",ver:"14.42.34433",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:true}
+      ],
+      changes: [{t:"2026-12-26",c:"software",s:"Google Chrome updated 131.0.6778.140 to 131.0.6778.205"},{t:"2026-12-12",c:"updates",s:"Installed KB5049622"}]
+    },
+    {
+      id: "dev-02", hostname: "HS-WORKROOM-TV", domain: "example.local", role: "appliance", roleOverride: "appliance",
+      status: "active", lastSeen: minAgo(18), firstSeen: "2022-09-23", lastBoot: dayAgo(14.5),
+      model: "MiniPC M83", mfg: "ExamplePC", serial: "EX-M83-204", uuid: "4c4c4544-0002-3010-8034-c2c04f323302",
+      bios: "1.185", cpu: "Core i5-4590T (4C/4T)", ramGB: 8, dimms: [{slot:"ChA-DIMM0",size:"4 GiB",pn:"EX4G-DDR3"},{slot:"ChB-DIMM0",size:"4 GiB",pn:"EX4G-DDR3"}],
+      diskModel: "ExampleSSD 256GB", diskTotalGB: 256, diskFreeGB: 205, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "21H2", osBuild: "22000", license: "Licensed (RETAIL)", secureBoot: false, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5044280", lastKBDate: "2024-10-09", timeSource: "Local CMOS Clock", timeOffsetMs: 96.8, timeSyncOk: true,
+      ip: "10.10.28.176/22", mac: "02:00:00:10:28:76", wifiMac: "02:00:00:10:29:76", gateway: "10.10.28.1", dhcp: "10.10.1.10",
+      building: "High School", subnet: "VLAN 28 — HS Signage", room: "HS Faculty Workroom", switchPort: "SW-HS-MDF-1 · A7 (VLAN 28)", ap: null,
+      primaryUser: null, primaryOverride: null, currentUser: "signage",
+      owner: "AV / Facilities", notes: "Legacy kiosk hardware; flagged for OS replacement.", agentVer: "0.1.0",
+      profiles: [{u:"signage",lastUse:"2026-12-28",logons:42,ignored:true},{u:"EXAMPLE\\jdoe",lastUse:"2026-12-14",logons:1,ignored:false},{u:"LocalAdmin",lastUse:"2026-12-14",logons:1,ignored:true}],
+      updates: [{kb:"KB5044280",d:"2024-10-09"},{kb:"KB5044032",d:"2024-10-08"}],
+      software: [
+        {name:"Google Chrome",ver:"129.0.6668.90",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"AirServer Universal",ver:"5.6.3",pub:"App Dynamic",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"VLC media player",ver:"3.0.21",pub:"VideoLAN",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"SumatraPDF",ver:"3.4.6",pub:"Krzysztof Kowalczyk",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"VC++ 2022 Redistributable",ver:"14.40.33810",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:true}
+      ],
+      changes: [{t:"2026-12-28",c:"health",s:"Clock source reported Local CMOS Clock (±96.8ms)"},{t:"2026-11-10",c:"security",s:"Secure Boot disabled (UEFI insecure)"}]
+    },
+    {
+      id: "dev-03", hostname: "DC01", domain: "example.local", role: "server", roleOverride: null,
+      status: "active", lastSeen: minAgo(3), firstSeen: "2021-06-04", lastBoot: dayAgo(42.3),
+      model: "Virtual Machine", mfg: "ExampleHV", serial: "VM-DC01-001", uuid: "4c4c4544-0003-3010-8034-c2c04f323303",
+      bios: "UEFI-2.4", cpu: "vCPU Xeon (4C/4T)", ramGB: 16, dimms: [],
+      diskModel: "Virtual Disk 120GB", diskTotalGB: 120, diskFreeGB: 54, diskHealth: "Healthy",
+      os: "Windows Server 2022", osVersion: "21H2", osBuild: "20348", license: "Licensed (VOLUME)", secureBoot: true, bootMode: "UEFI", isVirtual: true,
+      lastKB: "KB5048663", lastKBDate: "2026-12-11", timeSource: "pool.ntp.org", timeOffsetMs: 1.8, timeSyncOk: true,
+      ip: "10.10.1.10/24", mac: "02:00:00:10:01:10", wifiMac: null, gateway: "10.10.1.1", dhcp: null,
+      building: "Data Center", subnet: "VLAN 10 — Core Servers", room: "MDF Rack 2", switchPort: "SW-HS-MDF-1 · B1 (VLAN 10)", ap: null,
+      primaryUser: null, primaryOverride: null, currentUser: null,
+      owner: "IT Infrastructure", notes: "Primary AD DS / DNS / DHCP.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\jdoe",lastUse:"2026-12-27",logons:4,ignored:false},{u:"Administrator",lastUse:"2026-10-02",logons:1,ignored:true}],
+      updates: [{kb:"KB5048663",d:"2026-12-11"},{kb:"KB5046616",d:"2026-11-13"}],
+      software: [
+        {name:"Microsoft Edge",ver:"131.0.2903.86",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"7-Zip",ver:"24.08",pub:"Igor Pavlov",arch:"x64",scope:"machine",user:null,comp:false}
+      ],
+      changes: [{t:"2026-12-11",c:"updates",s:"Installed KB5048663"}]
+    },
+    {
+      id: "dev-04", hostname: "MS-ART-04", domain: "example.local", role: "desktop", roleOverride: null,
+      status: "active", lastSeen: minAgo(24), firstSeen: "2023-07-11", lastBoot: dayAgo(3.1),
+      model: "OptiBox 5090 Micro", mfg: "ExampleCorp", serial: "EX-5090-044", uuid: "4c4c4544-0004-3010-8034-c2c04f323304",
+      bios: "1.19.1", cpu: "Core i5-11500T (6C/12T)", ramGB: 16, dimms: [{slot:"DIMM1",size:"16 GiB",pn:"EM16G-DDR4"}],
+      diskModel: "ExampleNVMe 256GB", diskTotalGB: 238, diskFreeGB: 24, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "23H2", osBuild: "22631", license: "Licensed (KMS)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5048685", lastKBDate: "2026-12-14", timeSource: "dc01.example.local", timeOffsetMs: 4.1, timeSyncOk: true,
+      ip: "10.10.30.18/24", mac: "02:00:00:10:30:18", wifiMac: null, gateway: "10.10.30.1", dhcp: "10.10.1.10",
+      building: "Middle School", subnet: "VLAN 30 — MS Staff", room: "MS 108", switchPort: "SW-MS-IDF-2 · A12 (VLAN 30)", ap: null,
+      primaryUser: "EXAMPLE\\tbrooks", primaryOverride: null, currentUser: "EXAMPLE\\tbrooks",
+      owner: "", notes: "Low disk: large art project cache in Downloads.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\tbrooks",lastUse:"2026-12-28",logons:31,ignored:false},{u:"LocalAdmin",lastUse:"2026-09-12",logons:1,ignored:true}],
+      updates: [{kb:"KB5048685",d:"2026-12-14"}],
+      software: [
+        {name:"Google Chrome",ver:"131.0.6778.205",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Microsoft 365 Apps",ver:"16.0.18324",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Zoom Workplace",ver:"6.2.11",pub:"Zoom Video",arch:"x64",scope:"user",user:"EXAMPLE\\tbrooks",comp:false},
+        {name:"Inkscape",ver:"1.3.2",pub:"Inkscape Project",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"VC++ 2022 Redistributable",ver:"14.42.34433",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:true}
+      ],
+      changes: [{t:"2026-12-27",c:"storage",s:"C: free space dropped below 15% (24 GB left)"}]
+    },
+    {
+      id: "dev-05", hostname: "ES-FRONT-01", domain: "example.local", role: "desktop", roleOverride: null,
+      status: "stale", lastSeen: dayAgo(9.4), firstSeen: "2022-03-15", lastBoot: dayAgo(21.0),
+      model: "OptiBox 5080 SFF", mfg: "ExampleCorp", serial: "EX-5080-012", uuid: "4c4c4544-0005-3010-8034-c2c04f323305",
+      bios: "1.12.0", cpu: "Core i3-10105 (4C/8T)", ramGB: 8, dimms: [{slot:"DIMM1",size:"8 GiB",pn:"EM8G-DDR4"}],
+      diskModel: "ExampleSSD 256GB", diskTotalGB: 238, diskFreeGB: 141, diskHealth: "Healthy",
+      os: "Win 10 Enterprise", osVersion: "22H2", osBuild: "19045", license: "Licensed (KMS)", secureBoot: false, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5046613", lastKBDate: "2026-11-12", timeSource: "dc01.example.local", timeOffsetMs: 18.2, timeSyncOk: true,
+      ip: "10.10.40.22/24", mac: "02:00:00:10:40:22", wifiMac: null, gateway: "10.10.40.1", dhcp: "10.10.1.10",
+      building: "Elementary", subnet: "VLAN 40 — ES Admin", room: "ES Lobby", switchPort: "SW-ES-MDF-1 · A5 (VLAN 40)", ap: null,
+      primaryUser: "EXAMPLE\\adavis", primaryOverride: "EXAMPLE\\adavis", currentUser: null,
+      owner: "ES Reception", notes: "Check if unplugged during winter break.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\adavis",lastUse:"2026-12-18",logons:22,ignored:false}],
+      updates: [{kb:"KB5046613",d:"2026-11-12"}],
+      software: [
+        {name:"Google Chrome",ver:"130.0.6723.117",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Microsoft 365 Apps",ver:"16.0.18129",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"SumatraPDF",ver:"3.4.6",pub:"Krzysztof Kowalczyk",arch:"x64",scope:"machine",user:null,comp:false}
+      ],
+      changes: [{t:"2026-12-19",c:"status",s:"No ingest received for 9 days"}]
+    },
+    {
+      id: "dev-06", hostname: "FS-BACKUP-01", domain: "example.local", role: "server", roleOverride: null,
+      status: "active", lastSeen: minAgo(11), firstSeen: "2023-01-09", lastBoot: dayAgo(18.7),
+      model: "RackEdge R550", mfg: "ExampleCorp", serial: "EX-R550-002", uuid: "4c4c4544-0006-3010-8034-c2c04f323306",
+      bios: "2.4.1", cpu: "Xeon Silver 4310 (12C/24T)", ramGB: 64, dimms: [{slot:"A1",size:"32 GiB",pn:"EM32G-ECC"},{slot:"B1",size:"32 GiB",pn:"EM32G-ECC"}],
+      diskModel: "RAID-6 Volume 18TB", diskTotalGB: 18400, diskFreeGB: 6200, diskHealth: "Healthy",
+      os: "Windows Server 2022", osVersion: "21H2", osBuild: "20348", license: "Licensed (VOLUME)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5048663", lastKBDate: "2026-12-11", timeSource: "dc01.example.local", timeOffsetMs: 2.3, timeSyncOk: true,
+      ip: "10.10.1.24/24", mac: "02:00:00:10:01:24", wifiMac: null, gateway: "10.10.1.1", dhcp: null,
+      building: "Data Center", subnet: "VLAN 10 — Core Servers", room: "MDF Rack 1", switchPort: "SW-HS-MDF-1 · B2 (VLAN 10)", ap: null,
+      primaryUser: null, primaryOverride: null, currentUser: null,
+      owner: "IT Infrastructure", notes: "Local backup target & SMB archives.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\jdoe",lastUse:"2026-12-15",logons:2,ignored:false}],
+      updates: [{kb:"KB5048663",d:"2026-12-11"}],
+      software: [
+        {name:"Microsoft Edge",ver:"131.0.2903.86",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"7-Zip",ver:"24.08",pub:"Igor Pavlov",arch:"x64",scope:"machine",user:null,comp:false}
+      ],
+      changes: [{t:"2026-12-11",c:"updates",s:"Installed KB5048663"}]
+    },
+    {
+      id: "dev-07", hostname: "HS-MEDIA-02", domain: "example.local", role: "desktop", roleOverride: null,
+      status: "active", lastSeen: minAgo(38), firstSeen: "2024-01-12", lastBoot: dayAgo(2.0),
+      model: "OptiBox 7010 Tower", mfg: "ExampleCorp", serial: "EX-7010-089", uuid: "4c4c4544-0007-3010-8034-c2c04f323307",
+      bios: "1.16.0", cpu: "Core i7-13700 (16C/24T)", ramGB: 32, dimms: [{slot:"DIMM1",size:"16 GiB",pn:"EM16G-DDR5"},{slot:"DIMM2",size:"16 GiB",pn:"EM16G-DDR5"}],
+      diskModel: "ExampleNVMe 1TB", diskTotalGB: 953, diskFreeGB: 512, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "24H2", osBuild: "26100", license: "Licensed (KMS)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5049622", lastKBDate: "2026-12-12", timeSource: "dc01.example.local", timeOffsetMs: 6.2, timeSyncOk: true,
+      ip: "10.10.22.55/24", mac: "02:00:00:10:22:55", wifiMac: "02:00:00:10:23:55", gateway: "10.10.22.1", dhcp: "10.10.1.10",
+      building: "High School", subnet: "VLAN 22 — HS Staff", room: "HS 119", switchPort: "SW-HS-MDF-1 · A9 (VLAN 22)", ap: "AP-HS-119 (Staff)",
+      primaryUser: "EXAMPLE\\rpatel", primaryOverride: null, currentUser: "EXAMPLE\\rpatel",
+      owner: "", notes: "Video editing bay.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\rpatel",lastUse:"2026-12-28",logons:29,ignored:false}],
+      updates: [{kb:"KB5049622",d:"2026-12-12"}],
+      software: [
+        {name:"Google Chrome",ver:"131.0.6778.205",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Microsoft 365 Apps",ver:"16.0.18324",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"OBS Studio",ver:"30.2.3",pub:"OBS Project",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"VLC media player",ver:"3.0.21",pub:"VideoLAN",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Zoom Workplace",ver:"6.2.11",pub:"Zoom Video",arch:"x64",scope:"user",user:"EXAMPLE\\rpatel",comp:false}
+      ],
+      changes: [{t:"2026-12-20",c:"software",s:"Installed OBS Studio 30.2.3"}]
+    },
+    {
+      id: "dev-08", hostname: "HS-LAB-02", domain: "example.local", role: "lab", roleOverride: null,
+      status: "missing", lastSeen: dayAgo(36.2), firstSeen: "2024-08-19", lastBoot: dayAgo(40.1),
+      model: "OptiBox 7000 SFF", mfg: "ExampleCorp", serial: "EX-7000-012", uuid: "4c4c4544-0008-3010-8034-c2c04f323308",
+      bios: "1.14.0", cpu: "Core i5-12500 (6C/12T)", ramGB: 16, dimms: [{slot:"DIMM1",size:"8 GiB",pn:"EM8G-DDR4"},{slot:"DIMM2",size:"8 GiB",pn:"EM8G-DDR4"}],
+      diskModel: "ExampleNVMe 512GB", diskTotalGB: 476, diskFreeGB: 318, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "23H2", osBuild: "22631", license: "Licensed (KMS)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5046633", lastKBDate: "2026-11-10", timeSource: "dc01.example.local", timeOffsetMs: 11.1, timeSyncOk: true,
+      ip: "10.10.20.42/24", mac: "02:00:00:10:20:42", wifiMac: null, gateway: "10.10.20.1", dhcp: "10.10.1.10",
+      building: "High School", subnet: "VLAN 20 — HS Labs", room: "HS 214", switchPort: "SW-HS-MDF-1 · A4 (Down)", ap: null,
+      primaryUser: "EXAMPLE\\snguyen", primaryOverride: null, currentUser: null,
+      owner: "", notes: "Sent for PSU warranty swap?", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\snguyen",lastUse:"2026-11-21",logons:11,ignored:false}],
+      updates: [{kb:"KB5046633",d:"2026-11-10"}],
+      software: [
+        {name:"Google Chrome",ver:"129.0.6668.90",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Visual Studio Code",ver:"1.95.3",pub:"Microsoft",arch:"x64",scope:"user",user:"EXAMPLE\\snguyen",comp:false}
+      ],
+      changes: [{t:"2026-11-22",c:"status",s:"No ingest received for 36 days"}]
+    },
+    {
+      id: "dev-09", hostname: "APP-PRINT-01", domain: "example.local", role: "server", roleOverride: null,
+      status: "active", lastSeen: minAgo(15), firstSeen: "2022-05-02", lastBoot: dayAgo(28.4),
+      model: "Virtual Machine", mfg: "ExampleHV", serial: "VM-PRT-001", uuid: "4c4c4544-0009-3010-8034-c2c04f323309",
+      bios: "UEFI-2.4", cpu: "vCPU Xeon (2C/2T)", ramGB: 8, dimms: [],
+      diskModel: "Virtual Disk 80GB", diskTotalGB: 80, diskFreeGB: 10, diskHealth: "Healthy",
+      os: "Windows Server 2019", osVersion: "1809", osBuild: "17763", license: "Licensed (VOLUME)", secureBoot: false, bootMode: "UEFI", isVirtual: true,
+      lastKB: "KB5044277", lastKBDate: "2026-10-14", timeSource: "Local CMOS Clock", timeOffsetMs: 412.5, timeSyncOk: false,
+      ip: "10.10.1.31/24", mac: "02:00:00:10:01:31", wifiMac: null, gateway: "10.10.1.1", dhcp: null,
+      building: "Data Center", subnet: "VLAN 10 — Core Servers", room: "MDF Rack 2", switchPort: "SW-HS-MDF-1 · B3 (VLAN 10)", ap: null,
+      primaryUser: null, primaryOverride: null, currentUser: null,
+      owner: "IT Infrastructure", notes: "Spooler disk growth & clock drift; investigate.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\jdoe",lastUse:"2026-12-03",logons:3,ignored:false}],
+      updates: [{kb:"KB5044277",d:"2026-10-14"}],
+      software: [
+        {name:"7-Zip",ver:"23.01",pub:"Igor Pavlov",arch:"x64",scope:"machine",user:null,comp:false}
+      ],
+      changes: [{t:"2026-12-27",c:"health",s:"Clock drift exceeded 250ms (±412.5ms)"}]
+    },
+    {
+      id: "dev-10", hostname: "MS-LIB-03", domain: "example.local", role: "desktop", roleOverride: null,
+      status: "stale", lastSeen: dayAgo(11.1), firstSeen: "2023-08-22", lastBoot: dayAgo(19.0),
+      model: "OptiBox 5090 Micro", mfg: "ExampleCorp", serial: "EX-5090-077", uuid: "4c4c4544-0010-3010-8034-c2c04f323310",
+      bios: "1.19.1", cpu: "Core i5-11500T (6C/12T)", ramGB: 16, dimms: [{slot:"DIMM1",size:"16 GiB",pn:"EM16G-DDR4"}],
+      diskModel: "ExampleNVMe 256GB", diskTotalGB: 238, diskFreeGB: 164, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "23H2", osBuild: "22631", license: "Licensed (KMS)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5048685", lastKBDate: "2026-12-14", timeSource: "dc01.example.local", timeOffsetMs: 5.5, timeSyncOk: true,
+      ip: "10.10.30.44/24", mac: "02:00:00:10:30:44", wifiMac: "02:00:00:10:31:44", gateway: "10.10.30.1", dhcp: "10.10.1.10",
+      building: "Middle School", subnet: "VLAN 30 — MS Staff", room: "MS Media Center", switchPort: null, ap: "AP-MS-LIB1 (Staff)",
+      primaryUser: "EXAMPLE\\klee", primaryOverride: null, currentUser: null,
+      owner: "", notes: "Circulation desk workstation.", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\klee",lastUse:"2026-12-17",logons:15,ignored:false}],
+      updates: [{kb:"KB5048685",d:"2026-12-14"}],
+      software: [
+        {name:"Google Chrome",ver:"131.0.6778.205",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Microsoft 365 Apps",ver:"16.0.18324",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false}
+      ],
+      changes: [{t:"2026-12-17",c:"status",s:"No ingest received for 11 days"}]
+    },
+    {
+      id: "dev-11", hostname: "ES-MUSIC-01", domain: "example.local", role: "desktop", roleOverride: null,
+      status: "active", lastSeen: minAgo(52), firstSeen: "2024-09-03", lastBoot: dayAgo(4.2),
+      model: "OptiBox 7000 SFF", mfg: "ExampleCorp", serial: "EX-7000-108", uuid: "4c4c4544-0011-3010-8034-c2c04f323311",
+      bios: "1.14.0", cpu: "Core i5-12500 (6C/12T)", ramGB: 16, dimms: [{slot:"DIMM1",size:"16 GiB",pn:"EM16G-DDR4"}],
+      diskModel: "ExampleNVMe 512GB", diskTotalGB: 476, diskFreeGB: 350, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "24H2", osBuild: "26100", license: "Licensed (KMS)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5049622", lastKBDate: "2026-12-12", timeSource: "dc01.example.local", timeOffsetMs: 7.1, timeSyncOk: true,
+      ip: "10.10.42.19/24", mac: "02:00:00:10:42:19", wifiMac: null, gateway: "10.10.42.1", dhcp: "10.10.1.10",
+      building: "Elementary", subnet: "VLAN 42 — ES Classrooms", room: "ES 112", switchPort: "SW-ES-MDF-1 · A14 (VLAN 42)", ap: null,
+      primaryUser: "EXAMPLE\\bwilson", primaryOverride: null, currentUser: "EXAMPLE\\bwilson",
+      owner: "", notes: "", agentVer: "0.1.0",
+      profiles: [{u:"EXAMPLE\\bwilson",lastUse:"2026-12-28",logons:20,ignored:false}],
+      updates: [{kb:"KB5049622",d:"2026-12-12"}],
+      software: [
+        {name:"Google Chrome",ver:"131.0.6778.205",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"VLC media player",ver:"3.0.21",pub:"VideoLAN",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"Microsoft 365 Apps",ver:"16.0.18324",pub:"Microsoft",arch:"x64",scope:"machine",user:null,comp:false}
+      ],
+      changes: [{t:"2026-12-12",c:"updates",s:"Installed KB5049622"}]
+    },
+    {
+      id: "dev-12", hostname: "HS-ATH-KIOSK", domain: "example.local", role: "appliance", roleOverride: "appliance",
+      status: "active", lastSeen: hrAgo(2.1), firstSeen: "2023-10-05", lastBoot: dayAgo(8.4),
+      model: "MiniPC M83", mfg: "ExamplePC", serial: "EX-M83-309", uuid: "4c4c4544-0012-3010-8034-c2c04f323312",
+      bios: "1.185", cpu: "Core i5-4590T (4C/4T)", ramGB: 8, dimms: [{slot:"DIMM1",size:"8 GiB",pn:"EX8G-DDR3"}],
+      diskModel: "ExampleSSD 256GB", diskTotalGB: 256, diskFreeGB: 198, diskHealth: "Healthy",
+      os: "Win 11 Education", osVersion: "23H2", osBuild: "22631", license: "Licensed (KMS)", secureBoot: true, bootMode: "UEFI", isVirtual: false,
+      lastKB: "KB5048685", lastKBDate: "2026-12-14", timeSource: "dc01.example.local", timeOffsetMs: 14.0, timeSyncOk: true,
+      ip: "10.10.28.181/22", mac: "02:00:00:10:28:81", wifiMac: null, gateway: "10.10.28.1", dhcp: "10.10.1.10",
+      building: "High School", subnet: "VLAN 28 — HS Signage", room: "Gym Lobby", switchPort: "SW-HS-MDF-1 · A11 (VLAN 28)", ap: null,
+      primaryUser: null, primaryOverride: null, currentUser: "signage",
+      owner: "Athletics", notes: "Scoreboard & lobby schedule screen.", agentVer: "0.1.0",
+      profiles: [{u:"signage",lastUse:"2026-12-28",logons:55,ignored:true}],
+      updates: [{kb:"KB5048685",d:"2026-12-14"}],
+      software: [
+        {name:"Google Chrome",ver:"131.0.6778.205",pub:"Google LLC",arch:"x64",scope:"machine",user:null,comp:false},
+        {name:"AirServer Universal",ver:"5.6.3",pub:"App Dynamic",arch:"x64",scope:"machine",user:null,comp:false}
+      ],
+      changes: [{t:"2026-12-14",c:"updates",s:"Installed KB5048685"}]
+    }
+  ];
+
+  // Phase 2 mock switch chassis (ProCurve / ArubaOS-switch style)
+  const switchPorts = [
+    {p:"A1",state:"disabled",vlan:"1",speed:"—",poe:false,dev:null,mac:null,note:"Unused"},
+    {p:"A2",state:"up",vlan:"20",speed:"1G",poe:false,dev:null,mac:"02:99:aa:11:02:02",note:"Unknown MAC (Chromebook dock?)"},
+    {p:"A3",state:"up",vlan:"20",speed:"1G",poe:false,devId:"dev-01",mac:"02:00:00:10:20:41",note:"HS-LAB-01"},
+    {p:"A4",state:"down",vlan:"20",speed:"—",poe:false,devId:"dev-08",mac:"02:00:00:10:20:42",note:"HS-LAB-02 (no link)"},
+    {p:"A5",state:"up",vlan:"28",speed:"1G",poe:true,dev:null,mac:"02:88:11:22:33:05",note:"IP Camera (Lobby)"},
+    {p:"A6",state:"down",vlan:"1",speed:"—",poe:false,dev:null,mac:null,note:"Unpatched"},
+    {p:"A7",state:"up",vlan:"28",speed:"1G",poe:false,devId:"dev-02",mac:"02:00:00:10:28:76",note:"HS-WORKROOM-TV"},
+    {p:"A8",state:"up",vlan:"22",speed:"1G",poe:true,dev:null,mac:"02:77:44:55:66:08",note:"AP-HS-119 (Ruckus R650)"},
+    {p:"A9",state:"up",vlan:"22",speed:"1G",poe:false,devId:"dev-07",mac:"02:00:00:10:22:55",note:"HS-MEDIA-02"},
+    {p:"A10",state:"warn",vlan:"22",speed:"100M",poe:false,dev:null,mac:"02:44:55:66:77:10",note:"CRC errors / 100Mbps fallback"},
+    {p:"A11",state:"up",vlan:"28",speed:"1G",poe:false,devId:"dev-12",mac:"02:00:00:10:28:81",note:"HS-ATH-KIOSK"},
+    {p:"A12",state:"up",vlan:"99",speed:"10G",poe:false,dev:null,mac:"70:10:6f:0b:83:01",note:"Uplink to Core"},
+    {p:"B1",state:"up",vlan:"10",speed:"10G",poe:false,devId:"dev-03",mac:"02:00:00:10:01:10",note:"DC01 (via Hypervisor)"},
+    {p:"B2",state:"up",vlan:"10",speed:"10G",poe:false,devId:"dev-06",mac:"02:00:00:10:01:24",note:"FS-BACKUP-01"},
+    {p:"B3",state:"up",vlan:"10",speed:"1G",poe:false,devId:"dev-09",mac:"02:00:00:10:01:31",note:"APP-PRINT-01"},
+    {p:"B4",state:"disabled",vlan:"1",speed:"—",poe:false,dev:null,mac:null,note:"Reserved"}
+  ];
+
+  // App config mock state
+  const subnets = [
+    {cidr:"10.10.1.0/24",label:"Core Servers",bldg:"Data Center",vlan:"10"},
+    {cidr:"10.10.20.0/24",label:"HS Labs",bldg:"High School",vlan:"20"},
+    {cidr:"10.10.22.0/24",label:"HS Staff",bldg:"High School",vlan:"22"},
+    {cidr:"10.10.28.0/22",label:"HS Signage",bldg:"High School",vlan:"28"},
+    {cidr:"10.10.30.0/24",label:"MS Staff",bldg:"Middle School",vlan:"30"},
+    {cidr:"10.10.40.0/24",label:"ES Admin",bldg:"Elementary",vlan:"40"},
+    {cidr:"10.10.42.0/24",label:"ES Classrooms",bldg:"Elementary",vlan:"42"}
+  ];
+  devices.forEach(d => { d.detectedRole = d.roleOverride ? "desktop" : d.role; d.lastStatus = d.status; });
+  const ignoredUsers = ["LocalAdmin","Administrator","Default*","Public","signage","kiosk*"];
+  const tokens = [
+    {id:"tok-1",label:"GPO Fleet — Desktops",prefix:"ng_live_8f2a…",lastUsed:"3 min ago",revoked:false},
+    {id:"tok-2",label:"GPO Fleet — Servers",prefix:"ng_live_c14d…",lastUsed:"11 min ago",revoked:false}
+  ];
+
+  // ---- UI State ----
+  const state = {
+    view: "devices",          // overview | devices | detail | software | users | network | settings
+    collection: "all",        // tree filter key
+    search: "",
+    treeFilter: "",
+    sortKey: "hostname",
+    sortDir: 1,
+    selectedId: "dev-01",
+    detailTab: "summary",     // summary | software | network | profiles | history | edit
+    swHideComp: true,
+    swScope: "all",           // all | machine | user
+    selectedUser: "EXAMPLE\\mchen",
+    selectedPort: "A3",
+    collapsed: new Set(),
+    swFilterExact: null       // {name, ver} when jumping from Software catalog
+  };
+
+  // ---- Helpers ----
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const isStaleKB = d => (now - new Date(d.lastKBDate).getTime()) > 90 * 86400000;
+  const isEolOS = d => d.osBuild === "22000" || d.osBuild === "19045";
+  const isLowDisk = d => (d.diskFreeGB / d.diskTotalGB) < 0.15;
+  const isClockDrift = d => !d.timeSyncOk || Math.abs(d.timeOffsetMs) > 250;
+  const fmtDisk = gb => gb >= 1000 ? (gb / 1000).toFixed(1) + " TB" : gb + " GB";
+  const bldgShort = b => ({"High School":"HS","Middle School":"MS","Elementary":"ES","Data Center":"DC"}[b] || b);
+  const hasAttention = d => !d.retired && (isEolOS(d) || !d.secureBoot || isStaleKB(d) || isLowDisk(d) || isClockDrift(d));
+  const relTime = iso => {
+    const diff = (now - new Date(iso).getTime()) / 60000;
+    if (diff < 60) return Math.max(1, Math.round(diff)) + "m ago";
+    if (diff < 1440) return (diff / 60).toFixed(1) + "h ago";
+    return Math.round(diff / 1440) + "d ago";
+  };
+  const roleIcon = role => {
+    if (role === "server") return `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="12" height="5" rx="1"/><rect x="2" y="9" width="12" height="5" rx="1"/><circle cx="5" cy="4.5" r=".7" fill="currentColor" stroke="none"/><circle cx="5" cy="11.5" r=".7" fill="currentColor" stroke="none"/></svg>`;
+    if (role === "appliance") return `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="3" width="13" height="9" rx="1"/><path d="M5 14h6"/></svg>`;
+    return `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="12" height="8" rx="1"/><path d="M5.5 13.5h5M8 10.5v3"/></svg>`;
+  };
+
+  let toastTimer = null;
+  function toast(msg) {
+    const el = document.getElementById("toast");
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.remove("show"), 2000);
+  }
+
+  function matchCollection(d, key) {
+    if (d.retired && key.startsWith("att:")) return false;
+    switch (key) {
+      case "all": return true;
+      case "overdue": return ["stale","missing"].includes(d.status);
+      case "active": return d.status === "active";
+      case "stale": return d.status === "stale";
+      case "missing": return d.status === "missing";
+      case "role:desktop": return d.role === "desktop";
+      case "role:server": return d.role === "server";
+      case "role:appliance": return d.role === "appliance";
+      case "role:lab": return d.role === "lab";
+      case "att:any": return hasAttention(d);
+      case "att:eol": return isEolOS(d);
+      case "att:sb": return !d.secureBoot;
+      case "att:kb": return isStaleKB(d);
+      case "att:disk": return isLowDisk(d);
+      case "att:clock": return isClockDrift(d);
+      case "bldg:hs": return d.building === "High School";
+      case "bldg:ms": return d.building === "Middle School";
+      case "bldg:es": return d.building === "Elementary";
+      case "bldg:dc": return d.building === "Data Center";
+      default: return true;
+    }
+  }
+
+  function filteredDevices() {
+    const q = state.search.trim().toLowerCase();
+    return devices
+      .filter(d => matchCollection(d, state.collection))
+      .filter(d => {
+        if (!state.swFilterExact) return true;
+        return d.software.some(s => s.name === state.swFilterExact.name && s.ver === state.swFilterExact.ver);
+      })
+      .filter(d => {
+        if (!q) return true;
+        const hay = [
+          d.hostname, d.role, d.building, d.room, d.subnet, d.ip, d.mac, d.serial,
+          d.os, d.osVersion, d.model, d.primaryOverride || d.primaryUser || "", d.currentUser || "",
+          ...d.software.map(s => s.name + " " + s.ver)
+        ].join(" ").toLowerCase();
+        return hay.includes(q);
+      })
+      .sort((a, b) => {
+        const k = state.sortKey;
+        const av = k === "diskPct" ? (a.diskFreeGB / a.diskTotalGB)
+          : k === "user" ? (a.primaryOverride || a.primaryUser || a.currentUser || "zzz")
+          : k === "lastSeen" ? new Date(a.lastSeen).getTime()
+          : String(a[k] ?? "").toLowerCase();
+        const bv = k === "diskPct" ? (b.diskFreeGB / b.diskTotalGB)
+          : k === "user" ? (b.primaryOverride || b.primaryUser || b.currentUser || "zzz")
+          : k === "lastSeen" ? new Date(b.lastSeen).getTime()
+          : String(b[k] ?? "").toLowerCase();
+        if (av < bv) return -1 * state.sortDir;
+        if (av > bv) return 1 * state.sortDir;
+        return 0;
+      });
+  }
+
+  // ---- Render Sidebar Tree ----
+  const icons = {
+    arrowLeft: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 8H3.8"/><path d="M7.5 4.2 3.7 8l3.8 3.8"/></svg>`,
+    chevRight: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 3.8 4.2 4.2L6 12.2"/></svg>`,
+    chevDown: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 4 4 4-4"/></svg>`,
+    sortAsc: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 9.8 3.5-3.6 3.5 3.6"/></svg>`,
+    sortDesc: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 6.2 3.5 3.6 3.5-3.6"/></svg>`,
+    close: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="m4.2 4.2 7.6 7.6M11.8 4.2l-7.6 7.6"/></svg>`,
+    check: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 8.2 3 3 6-6.2"/></svg>`,
+    home: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 7.5 8 2.5l6 5v6H10v-4H6v4H2z"/></svg>`,
+    list: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2.5" width="12" height="8" rx="1"/><path d="M5.5 13.5h5M8 10.5v3"/></svg>`,
+    dot: c => `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="4" fill="${c}"/></svg>`,
+    warn: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 2 14.5 13.5h-13z"/><path d="M8 6.5v3.2M8 11.5v.3"/></svg>`,
+    bldg: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="2" width="10" height="12"/><path d="M6 5h1M9 5h1M6 8h1M9 8h1M7 14v-3h2v3"/></svg>`,
+    pkg: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 1.8 14 5v6l-6 3.2L2 11V5z"/><path d="M2 5l6 3.2L14 5M8 8.2V14"/></svg>`,
+    usr: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="5.5" r="2.7"/><path d="M2.8 13.8c.8-2.6 2.9-3.8 5.2-3.8s4.4 1.2 5.2 3.8"/></svg>`,
+    sw: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1.5" y="4.5" width="13" height="7" rx="1"/><path d="M4 8h1M7 8h1M10 8h1M12.5 8h.2"/></svg>`,
+    cog: `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="2.3"/><path d="M8 1.8v2M8 12.2v2M1.8 8h2M12.2 8h2M3.6 3.6l1.4 1.4M11 11l1.4 1.4M12.4 3.6 11 5M5 11l-1.4 1.4"/></svg>`
+  };
+
+  function countCol(k) { return devices.filter(d => matchCollection(d, k)).length; }
+
+  function renderTree() {
+    const tf = state.treeFilter.trim().toLowerCase();
+    const groups = [
+      { id: "main", label: null, items: [
+        { type: "view", view: "overview", label: "Overview", icon: icons.home },
+        { type: "col", key: "all", label: "All Devices", icon: icons.list, count: countCol("all") },
+        { type: "col", key: "active", label: "Active", icon: icons.dot("var(--ng-ok)"), count: countCol("active") },
+        { type: "col", key: "stale", label: "Stale (>7d)", icon: icons.dot("var(--ng-warn)"), count: countCol("stale"), cls: "warn" },
+        { type: "col", key: "missing", label: "Missing (>30d)", icon: icons.dot("var(--ng-bad)"), count: countCol("missing"), cls: "bad" }
+      ]},
+      { id: "views", label: "Explore", items: [
+        { type: "view", view: "software", label: "Software Catalog", icon: icons.pkg },
+        { type: "view", view: "users", label: "User Lookup", icon: icons.usr },
+        { type: "view", view: "network", label: "Network", icon: icons.sw },
+        { type: "view", view: "settings", label: "Settings", icon: icons.cog }
+      ]},
+      { id: "roles", label: "Roles", items: [
+        { type: "col", key: "role:desktop", label: "Desktops", icon: roleIcon("desktop"), count: countCol("role:desktop"), indent: true },
+        { type: "col", key: "role:server", label: "Servers", icon: roleIcon("server"), count: countCol("role:server"), indent: true },
+        { type: "col", key: "role:appliance", label: "Appliances", icon: roleIcon("appliance"), count: countCol("role:appliance"), indent: true },
+        { type: "col", key: "role:lab", label: "Labs", icon: roleIcon("lab"), count: countCol("role:lab"), indent: true }
+      ]},
+      { id: "att", label: "Attention", items: [
+        { type: "col", key: "att:eol", label: "EOL OS Build", icon: icons.warn, count: countCol("att:eol"), cls: "bad", indent: true },
+        { type: "col", key: "att:sb", label: "Secure Boot Off", icon: icons.warn, count: countCol("att:sb"), cls: "warn", indent: true },
+        { type: "col", key: "att:kb", label: "Stale Updates", icon: icons.warn, count: countCol("att:kb"), cls: "warn", indent: true },
+        { type: "col", key: "att:disk", label: "Low Disk (<15%)", icon: icons.warn, count: countCol("att:disk"), cls: "warn", indent: true },
+        { type: "col", key: "att:clock", label: "Clock Drift", icon: icons.warn, count: countCol("att:clock"), cls: "warn", indent: true }
+      ]},
+      { id: "bldg", label: "Buildings", items: [
+        { type: "col", key: "bldg:hs", label: "High School", icon: icons.bldg, count: countCol("bldg:hs"), indent: true },
+        { type: "col", key: "bldg:ms", label: "Middle School", icon: icons.bldg, count: countCol("bldg:ms"), indent: true },
+        { type: "col", key: "bldg:es", label: "Elementary", icon: icons.bldg, count: countCol("bldg:es"), indent: true },
+        { type: "col", key: "bldg:dc", label: "Data Center", icon: icons.bldg, count: countCol("bldg:dc"), indent: true }
+      ]}
+    ];
+
+    const nav = document.getElementById("treeNav");
+    nav.innerHTML = groups.map(g => {
+      const vis = g.items.filter(it => !tf || it.label.toLowerCase().includes(tf));
+      if (!vis.length) return "";
+      const colCls = state.collapsed.has(g.id) && !tf ? " collapsed" : "";
+      const hdr = g.label ? `<button type="button" class="ng-tree-hdr" data-toggle-grp="${g.id}"><span class="chev">${icons.chevDown}</span><span>${g.label}</span></button>` : "";
+      const itemsHtml = vis.map(it => {
+        const isActive = (it.type === "view" && state.view === it.view) ||
+          (it.type === "col" && state.view === "devices" && state.collection === it.key && !state.swFilterExact);
+        const cnt = it.count !== undefined ? `<span class="ng-tree-count ${it.cls && it.count ? it.cls : ""}">(${it.count})</span>` : "";
+        return `<button type="button" class="ng-tree-item${it.indent ? " indent" : ""}${isActive ? " active" : ""}" data-nav-type="${it.type}" data-nav-val="${it.type === "view" ? it.view : it.key}">
+          ${it.icon}<span class="ng-tree-label">${esc(it.label)}</span>${cnt}
+        </button>`;
+      }).join("");
+      return `<div class="ng-tree-group${colCls}">${hdr}<div class="ng-tree-children">${itemsHtml}</div></div>`;
+    }).join("");
+  }
+
+  // ---- Topbar & Status Bar ----
+  const colNames = {
+    overdue: "Stale / Missing", all: "All Devices", active: "Active Devices", stale: "Stale (>7d)", missing: "Missing (>30d)",
+    "role:desktop": "Desktops", "role:server": "Servers", "role:appliance": "Appliances", "role:lab": "Labs",
+    "att:any": "Needs Attention", "att:eol": "EOL OS Build", "att:sb": "Secure Boot Off", "att:kb": "Stale Updates",
+    "att:disk": "Low Disk (<15%)", "att:clock": "Clock Drift",
+    "bldg:hs": "High School", "bldg:ms": "Middle School", "bldg:es": "Elementary", "bldg:dc": "Data Center"
+  };
+
+  function renderTopbar(countHint) {
+    const tb = document.getElementById("topbar");
+    const searchIcon = `<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>`;
+    if (state.view === "detail") {
+      const d = devices.find(x => x.id === state.selectedId);
+      tb.innerHTML = `
+        <div class="ng-crumb">
+          <button type="button" class="ng-btn" id="backBtn">${icons.arrowLeft}<span>Back</span></button>
+          <span class="ng-crumb-muted">Devices /</span>
+          <span>${esc(d.hostname)}</span>
+          <span class="pill ${d.status === "active" ? "ok" : d.status === "stale" ? "warn" : d.retired ? "" : "bad"}">${d.status}</span>
+        </div>
+        <div class="ng-toolbar-actions">
+          <span class="pill accent">${esc(d.role)}</span>
+          <span style="font-size:10.5px;color:var(--ng-ink-3)">Seen ${relTime(d.lastSeen)}</span>
+        </div>`;
+      return;
+    }
+    const title = state.view === "overview" ? "Overview"
+      : state.view === "software" ? "Software Catalog"
+      : state.view === "users" ? "User Lookup"
+      : state.view === "network" ? "Switches & APs"
+      : state.view === "settings" ? "Settings"
+      : state.swFilterExact ? `${state.swFilterExact.name} ${state.swFilterExact.ver}`
+      : (colNames[state.collection] || "Devices");
+
+    const showSearch = state.view === "users" || state.view === "devices" || state.view === "software";
+    const rightBtns = state.view === "devices" ? `
+      ${state.swFilterExact ? `<button type="button" class="ng-btn active" id="clearSwFilter" aria-label="Clear software filter">${icons.close}<span>Clear</span></button>` : ""}
+      <button type="button" class="ng-btn primary" id="openDetailBtn" ${countHint ? "" : "disabled"}>Details</button>
+      <button type="button" class="ng-btn" id="exportCsvBtn">Export CSV</button>
+    ` : state.view === "software" ? `
+      <button type="button" class="ng-btn${state.swHideComp ? " active" : ""}" id="toggleCompBtn">${state.swHideComp ? icons.check + "<span>Hide runtimes</span>" : "<span>Showing runtimes</span>"}</button>
+    ` : "";
+
+    tb.innerHTML = `
+      <div class="ng-crumb">
+        ${state.view === "devices" && state.swFilterExact ? `<span class="ng-crumb-muted">Software /</span>` : ""}
+        <span>${esc(title)}</span>
+        ${countHint !== undefined ? `<span class="ng-crumb-badge">${countHint}</span>` : ""}
+      </div>
+      <div class="ng-toolbar-actions">
+        ${showSearch ? `<div class="ng-search-wrap">${searchIcon}<input class="ng-search" id="mainSearch" type="search" aria-label="Search inventory" value="${esc(state.search)}" placeholder="${state.view === "users" ? "Find account…" : state.view === "software" ? "Search software…" : "Filter host, user, IP, app…"}"></div>` : ""}
+        ${rightBtns}
+      </div>`;
+  }
+
+  function renderStatusbar(extra) {
+    const active = devices.filter(d => d.status === "active").length;
+    const stale = devices.filter(d => ["stale","missing"].includes(d.status)).length;
+    const att = devices.filter(hasAttention).length;
+    document.getElementById("statusbar").innerHTML = `
+      <span>${devices.length} devices · ${active} active · ${stale} stale/missing · ${att} need attention${extra ? " · " + extra : ""}</span>
+      <span>Last ingest: 3m ago</span>`;
+  }
+
+  // ---- Views ----
+  function renderOverview() {
+    const active = devices.filter(d => d.status === "active").length;
+    const desktops = devices.filter(d => d.role === "desktop" || d.role === "lab").length;
+    const servers = devices.filter(d => d.role === "server").length;
+    const attCount = devices.filter(hasAttention).length;
+    const osDist = {};
+    devices.forEach(d => { const k = d.os + " " + d.osVersion; osDist[k] = (osDist[k] || 0) + 1; });
+    const osRows = Object.entries(osDist).sort((a,b) => b[1] - a[1]);
+
+    const attItems = [
+      ["EOL OS Build", "att:eol", countCol("att:eol"), "bad"],
+      ["Secure Boot Off", "att:sb", countCol("att:sb"), "warn"],
+      ["Stale Updates (>90d)", "att:kb", countCol("att:kb"), "warn"],
+      ["Low Disk (<15%)", "att:disk", countCol("att:disk"), "warn"],
+      ["Clock Drift (>250ms)", "att:clock", countCol("att:clock"), "warn"]
+    ];
+
+    renderTopbar();
+    document.getElementById("previewBar").style.display = "none";
+    document.getElementById("content").innerHTML = `<div class="ng-pad">
+      <div class="ng-panel">
+        <div class="ng-panel-hdr ng-geo"><span>Fleet Snapshot</span><span class="ng-panel-hdr-sub">example.local</span></div>
+        <div class="ng-panel-body">
+          <div class="ng-kpi-grid">
+            <button type="button" class="ng-kpi" data-jump="all"><div class="ng-kpi-label">Total Managed</div><div class="ng-kpi-val">${devices.length}</div><div class="ng-kpi-sub">${desktops} desktop/lab · ${servers} servers</div></button>
+            <button type="button" class="ng-kpi" data-jump="active"><div class="ng-kpi-label">Active (&lt;7d)</div><div class="ng-kpi-val" style="color:var(--ng-ok)">${active}</div><div class="ng-kpi-sub">${Math.round(active/devices.length*100)}% reporting</div></button>
+            <button type="button" class="ng-kpi" data-jump="overdue"><div class="ng-kpi-label">Stale / Missing</div><div class="ng-kpi-val" style="color:var(--ng-warn)">${countCol("overdue")}</div><div class="ng-kpi-sub">${countCol("missing")} missing &gt;30d</div></button>
+            <button type="button" class="ng-kpi" data-jump="att:any"><div class="ng-kpi-label">Needs Attention</div><div class="ng-kpi-val" style="color:var(--ng-bad)">${attCount}</div><div class="ng-kpi-sub">OS, boot, KB, disk, time</div></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ng-sec-hdr">Quick Jump</div>
+      <div class="ng-btn-cards">
+        <button type="button" class="ng-btn-card" data-jump="role:desktop"><span class="ng-btn-card-left">${roleIcon("desktop")}Desktops</span><span class="ng-ico-end">${icons.chevRight}</span></button>
+        <button type="button" class="ng-btn-card" data-jump="role:server"><span class="ng-btn-card-left">${roleIcon("server")}Servers</span><span class="ng-ico-end">${icons.chevRight}</span></button>
+        <button type="button" class="ng-btn-card" data-go-view="software"><span class="ng-btn-card-left">${icons.pkg}Software Catalog</span><span class="ng-ico-end">${icons.chevRight}</span></button>
+        <button type="button" class="ng-btn-card" data-go-view="users"><span class="ng-btn-card-left">${icons.usr}User Lookup</span><span class="ng-ico-end">${icons.chevRight}</span></button>
+        <button type="button" class="ng-btn-card" data-go-view="network"><span class="ng-btn-card-left">${icons.sw}Network</span><span class="ng-ico-end">${icons.chevRight}</span></button>
+        <button type="button" class="ng-btn-card" data-go-view="settings"><span class="ng-btn-card-left">${icons.cog}Subnets &amp; Tokens</span><span class="ng-ico-end">${icons.chevRight}</span></button>
+      </div>
+
+      <div class="ng-two-col" style="margin-top:10px">
+        <div class="ng-panel" style="margin-bottom:0">
+          <div class="ng-panel-hdr ng-geo"><span>Attention Queue</span></div>
+          <table class="ng-kv">
+            ${attItems.map(([lbl,key,n,sev]) => `<tr><th><button type="button" style="border:none;background:none;padding:0;cursor:pointer;color:var(--ng-accent-text);font-weight:600" data-jump="${key}">${lbl}</button></th><td><span class="pill ${n ? sev : "ok"}">${n} device${n===1?"":"s"}</span></td></tr>`).join("")}
+          </table>
+        </div>
+        <div class="ng-panel" style="margin-bottom:0">
+          <div class="ng-panel-hdr ng-geo"><span>OS Distribution</span><span class="ng-panel-hdr-sub">${devices.length} total</span></div>
+          <div class="ng-panel-body">
+            ${osRows.map(([k,n]) => `<div class="ng-bar-row"><span class="ng-bar-lbl" title="${esc(k)}">${esc(k)}</span><div class="ng-bar-track"><div class="ng-bar-fill" style="width:${Math.round(n/devices.length*100)}%"></div></div><span class="ng-bar-num">${n}</span></div>`).join("")}
+          </div>
+        </div>
+      </div>
+    </div>`;
+    renderStatusbar();
+  }
+
+  function renderDevices() {
+    const rows = filteredDevices();
+    if (rows.length && !rows.some(r => r.id === state.selectedId)) state.selectedId = rows[0].id;
+    renderTopbar(rows.length);
+
+    const th = (key, label) => {
+      const arrow = state.sortKey === key ? `<span class="th-sort">${state.sortDir === 1 ? icons.sortAsc : icons.sortDesc}</span>` : "";
+      return `<th data-sort="${key}"><span class="th-inner"><span>${label}</span>${arrow}</span></th>`;
+    };
+
+    const body = rows.length ? rows.map(d => {
+      const diskPct = Math.round((d.diskFreeGB / d.diskTotalGB) * 100);
+      const user = d.primaryOverride || d.primaryUser || d.currentUser || "—";
+      const flags = [];
+      if (isEolOS(d)) flags.push(`<span class="pill bad" title="EOL OS">EOL</span>`);
+      if (!d.secureBoot) flags.push(`<span class="pill warn" title="Secure Boot off">No SB</span>`);
+      if (isClockDrift(d)) flags.push(`<span class="pill warn" title="Clock drift">Clock</span>`);
+      return `<tr data-dev-id="${d.id}" class="${d.id === state.selectedId ? "selected" : ""}">
+        <td><span class="host-cell">${roleIcon(d.role)}${esc(d.hostname)}</span></td>
+        <td><span class="dot ${d.status}"></span>${d.status}</td>
+        <td>${esc(d.role)}</td>
+        <td>${esc(user.replace("EXAMPLE\\",""))}</td>
+        <td class="td-clip" title="${esc(d.building)}${d.room ? " · " + esc(d.room) : ""}">${esc(bldgShort(d.building))}${d.room ? ` <span style="color:var(--ng-ink-3)">· ${esc(d.room)}</span>` : ""}</td>
+        <td>${esc(d.os.replace("Win 11 Education","Win 11 Edu").replace("Win 10 Enterprise","Win 10 Ent").replace("Windows Server ","Srv "))} <span style="color:var(--ng-ink-3)">${esc(d.osVersion)}</span></td>
+        <td>${d.ramGB}G</td>
+        <td><span class="${diskPct < 15 ? "pill warn" : ""}">${fmtDisk(d.diskFreeGB)} (${diskPct}%)</span></td>
+        <td>${esc(d.ip.split("/")[0])}</td>
+        <td>${flags.join(" ") || `<span style="color:var(--ng-ink-3)">—</span>`}</td>
+        <td>${relTime(d.lastSeen)}</td>
+      </tr>`;
+    }).join("") : `<tr><td colspan="11" class="ng-empty">No devices match the current filter.</td></tr>`;
+
+    document.getElementById("content").innerHTML = `<div class="ng-table-wrap">
+      <table class="ng-grid">
+        <thead><tr>
+          ${th("hostname","Hostname")}
+          ${th("status","Status")}
+          ${th("role","Role")}
+          ${th("user","User")}
+          ${th("building","Location")}
+          ${th("os","OS")}
+          ${th("ramGB","RAM")}
+          ${th("diskPct","Free")}
+          ${th("ip","IP")}
+          <th class="nosort">Flags</th>
+          ${th("lastSeen","Seen")}
+        </tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>`;
+
+    updateSelection(rows);
+  }
+
+  function updateSelection(rows) {
+    const sel = rows.find(r => r.id === state.selectedId);
+    const pb = document.getElementById("previewBar");
+    if (sel) {
+      pb.style.display = "flex";
+      pb.innerHTML = `
+        <div class="ng-preview-items">
+          <span class="ng-preview-kv"><strong>${esc(sel.hostname)}</strong></span>
+          <span class="ng-preview-kv ng-preview-hide-sm">${esc(sel.model)}</span>
+          <span class="ng-preview-kv">MAC: <span class="mono">${esc(sel.mac)}</span></span>
+          <span class="ng-preview-kv">Link: <strong>${esc(sel.switchPort || sel.ap || "—")}</strong></span>
+          <span class="ng-preview-kv ng-preview-hide-sm">Apps: <strong>${sel.software.filter(s=>!s.comp).length}</strong></span>
+        </div>
+        <button type="button" class="ng-btn" id="openDetailInline" style="flex-shrink:0"><span>Inspect</span>${icons.chevRight}</button>`;
+    } else {
+      pb.style.display = "none";
+    }
+    renderStatusbar(sel ? `Selected: ${sel.hostname}` : "");
+  }
+
+  function renderDetail() {
+    const d = devices.find(x => x.id === state.selectedId) || devices[0];
+    renderTopbar();
+    document.getElementById("previewBar").style.display = "none";
+
+    const tabs = [
+      ["summary","Summary"],
+      ["software",`Software (${d.software.length})`],
+      ["network","Network"],
+      ["profiles",`Users (${d.profiles.length})`],
+      ["history",`History (${d.changes.length})`],
+      ["edit","Edit Metadata"]
+    ];
+    const tabBar = `<div class="ng-tabs">${tabs.map(([k,l]) => `<button type="button" class="ng-tab${state.detailTab===k?" active":""}" data-dtab="${k}">${l}</button>`).join("")}</div>`;
+
+    let body = "";
+    if (state.detailTab === "summary") {
+      body = `<div class="ng-two-col">
+        <div class="ng-panel">
+          <div class="ng-panel-hdr ng-geo"><span>System Status</span><span class="ng-panel-hdr-sub">${d.isVirtual?"Virtual Machine":"Physical"}</span></div>
+          <table class="ng-kv">
+            <tr><th>Hostname</th><td>${esc(d.hostname)}.${esc(d.domain)}</td></tr>
+            <tr><th>Role</th><td><span class="pill accent">${esc(d.role)}</span>${d.roleOverride?" (override)":""}</td></tr>
+            <tr><th>Primary User</th><td>${esc(d.primaryOverride || d.primaryUser || "—")}${d.primaryOverride?" (override)":""}</td></tr>
+            <tr><th>Current User</th><td>${esc(d.currentUser || "None")}</td></tr>
+            <tr><th>Location</th><td>${esc(d.building)}${d.room?" · "+esc(d.room):""}</td></tr>
+            <tr><th>Switch / AP</th><td>${esc(d.switchPort || d.ap || "Unmapped")}</td></tr>
+            <tr><th>Last Seen</th><td>${relTime(d.lastSeen)} <span style="color:var(--ng-ink-3)">(first: ${d.firstSeen})</span></td></tr>
+          </table>
+        </div>
+        <div class="ng-panel">
+          <div class="ng-panel-hdr ng-geo"><span>Hardware &amp; OS</span><span class="ng-panel-hdr-sub">${esc(d.mfg)}</span></div>
+          <table class="ng-kv">
+            <tr><th>Model / Serial</th><td>${esc(d.model)} · <span class="mono">${esc(d.serial)}</span></td></tr>
+            <tr><th>SMBIOS UUID</th><td class="mono">${esc(d.uuid)}</td></tr>
+            <tr><th>CPU / RAM</th><td>${esc(d.cpu)} · ${d.ramGB} GB</td></tr>
+            <tr><th>OS / Build</th><td>${esc(d.os)} ${esc(d.osVersion)} (${esc(d.osBuild)}) ${isEolOS(d)?`<span class="pill bad">EOL</span>`:""}</td></tr>
+            <tr><th>Boot / Secure</th><td>${esc(d.bootMode)} · ${d.secureBoot?`<span class="pill ok">Enabled</span>`:`<span class="pill warn">Disabled</span>`}</td></tr>
+            <tr><th>Disk (C:)</th><td>${esc(d.diskModel)} · ${d.diskFreeGB}/${d.diskTotalGB} GB free (${d.diskHealth})</td></tr>
+            <tr><th>Time Sync</th><td>${esc(d.timeSource)} · ±${d.timeOffsetMs}ms ${d.timeSyncOk?`<span class="pill ok">OK</span>`:`<span class="pill warn">Drift</span>`}</td></tr>
+          </table>
+        </div>
+      </div>
+      <div class="ng-panel" style="margin-bottom:0">
+        <div class="ng-panel-hdr ng-geo"><span>Recent Updates &amp; Notes</span><span class="ng-panel-hdr-sub">Latest KB: ${esc(d.lastKBDate)}</span></div>
+        <div class="ng-panel-body" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div style="display:flex;gap:5px;flex-wrap:wrap">${d.updates.map(u=>`<span class="pill">${esc(u.kb)} · ${u.d}</span>`).join("")}</div>
+          <span style="color:var(--ng-ink-2)">${esc(d.notes || "No admin notes.")}</span>
+        </div>
+      </div>`;
+    } else if (state.detailTab === "software") {
+      const sw = d.software
+        .filter(s => !state.swHideComp || !s.comp)
+        .filter(s => state.swScope === "all" || s.scope === state.swScope);
+      body = `<div class="ng-panel" style="margin-bottom:0">
+        <div class="ng-panel-hdr ng-geo">
+          <span>Installed Software (${sw.length})</span>
+          <span style="display:flex;gap:4px">
+            <button type="button" class="ng-panel-hdr-btn" data-dsw-scope="all">${state.swScope==="all"?"<span class=\"ng-scope-dot\"></span>":""}<span>All</span></button>
+            <button type="button" class="ng-panel-hdr-btn" data-dsw-scope="machine">${state.swScope==="machine"?"<span class=\"ng-scope-dot\"></span>":""}<span>Machine</span></button>
+            <button type="button" class="ng-panel-hdr-btn" data-dsw-scope="user">${state.swScope==="user"?"<span class=\"ng-scope-dot\"></span>":""}<span>User</span></button>
+            <button type="button" class="ng-panel-hdr-btn" id="dToggleComp">${state.swHideComp?"Show runtimes":"Hide runtimes"}</button>
+          </span>
+        </div>
+        <div class="ng-table-wrap"><table class="ng-grid">
+          <thead><tr><th class="nosort">Name</th><th class="nosort">Version</th><th class="nosort">Publisher</th><th class="nosort">Scope</th><th class="nosort">Install User</th></tr></thead>
+          <tbody>${sw.length ? sw.map(s=>`<tr><td><strong>${esc(s.name)}</strong>${s.comp?` <span class="pill">runtime</span>`:""}</td><td>${esc(s.ver)}</td><td>${esc(s.pub)}</td><td><span class="pill ${s.scope==="user"?"accent":""}">${s.scope}</span></td><td>${esc(s.user||"—")}</td></tr>`).join("") : `<tr><td colspan="5" class="ng-empty">No matching software entries.</td></tr>`}</tbody>
+        </table></div>
+      </div>`;
+    } else if (state.detailTab === "network") {
+      body = `<div class="ng-panel" style="margin-bottom:0">
+        <div class="ng-panel-hdr ng-geo"><span>Network Interfaces</span><span class="ng-panel-hdr-sub">${esc(d.subnet)}</span></div>
+        <div class="ng-table-wrap"><table class="ng-grid">
+          <thead><tr><th class="nosort">Adapter</th><th class="nosort">MAC (Normalized)</th><th class="nosort">IPv4 / CIDR</th><th class="nosort">Gateway</th><th class="nosort">DHCP</th><th class="nosort">Switch / AP</th></tr></thead>
+          <tbody>
+            <tr><td>Ethernet (physical)</td><td class="mono">${esc(d.mac)}</td><td>${esc(d.ip)}</td><td>${esc(d.gateway)}</td><td>${esc(d.dhcp||"Static")}</td><td>${esc(d.switchPort||"—")}</td></tr>
+            ${d.wifiMac ? `<tr><td>Wi-Fi (physical)</td><td class="mono">${esc(d.wifiMac)}</td><td>—</td><td>—</td><td>—</td><td>${esc(d.ap||"—")}</td></tr>` : ""}
+          </tbody>
+        </table></div>
+      </div>`;
+    } else if (state.detailTab === "profiles") {
+      body = `<div class="ng-panel" style="margin-bottom:0">
+        <div class="ng-panel-hdr ng-geo"><span>User Profiles</span></div>
+        <div class="ng-table-wrap"><table class="ng-grid">
+          <thead><tr><th class="nosort">Account</th><th class="nosort">Last Use</th><th class="nosort">Recent Logons</th><th class="nosort">Heuristic</th></tr></thead>
+          <tbody>${d.profiles.map(p=>`<tr><td>${esc(p.u)}</td><td>${p.lastUse}</td><td>${p.logons}</td><td>${p.ignored?`<span class="pill">Ignored</span>`:(p.u===(d.primaryOverride||d.primaryUser)?`<span class="pill ok">Primary</span>`:`<span class="pill">Candidate</span>`)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </div>`;
+    } else if (state.detailTab === "history") {
+      body = `<div class="ng-panel" style="margin-bottom:0">
+        <div class="ng-panel-hdr ng-geo"><span>Change Timeline</span></div>
+        <div class="ng-table-wrap"><table class="ng-grid">
+          <thead><tr><th class="nosort">Date</th><th class="nosort">Category</th><th class="nosort">Summary</th></tr></thead>
+          <tbody>${d.changes.map(c=>`<tr><td>${c.t}</td><td><span class="pill accent">${esc(c.c)}</span></td><td>${esc(c.s)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </div>`;
+    } else if (state.detailTab === "edit") {
+      body = `<div class="ng-panel" style="margin-bottom:0">
+        <div class="ng-panel-hdr ng-geo"><span>Device Properties</span></div>
+        <div class="ng-panel-body">
+          <form id="editMetaForm" class="ng-form-grid">
+            <div class="ng-field"><label>Role Override</label>
+              <select class="ng-select" name="role">
+                <option value="">Automatic (${d.detectedRole})</option>
+                ${["desktop","server","appliance","lab"].map(r=>`<option value="${r}"${d.roleOverride===r?" selected":""}>${r}</option>`).join("")}
+              </select>
+            </div>
+            <div class="ng-field"><label>Room / Location</label><input class="ng-input" name="room" value="${esc(d.room)}"></div>
+            <div class="ng-field"><label>Primary User Override</label><input class="ng-input" name="primaryOverride" value="${esc(d.primaryOverride||"")}" placeholder="Automatic"></div>
+            <div class="ng-field"><label>Owner / Dept</label><input class="ng-input" name="owner" value="${esc(d.owner||"")}"></div>
+            <div class="ng-field full"><label>Notes</label><textarea class="ng-textarea" name="notes">${esc(d.notes||"")}</textarea></div>
+            <div class="ng-field full" style="display:flex;justify-content:flex-end;gap:6px">
+              <label style="margin-right:auto"><input type="checkbox" name="retired" ${d.retired?"checked":""}> Retired</label>
+              <button type="submit" class="ng-btn primary">Save Changes</button>
+            </div>
+          </form>
+        </div>
+      </div>`;
+    }
+
+    document.getElementById("content").innerHTML = `${tabBar}<div class="ng-pad">${body}</div>`;
+    document.querySelectorAll("#editMetaForm [name]").forEach(field => {
+      field.id = "meta-" + field.name;
+      const label = field.previousElementSibling;
+      if (label?.matches("label")) label.htmlFor = field.id;
+    });
+    renderStatusbar(`Inspecting ${d.hostname}`);
+  }
+
+  function renderSoftware() {
+    const q = state.search.trim().toLowerCase();
+    const map = new Map();
+    devices.forEach(d => {
+      d.software.forEach(s => {
+        if (state.swHideComp && s.comp) return;
+        const k = s.name + "||" + s.ver;
+        if (q && !k.toLowerCase().includes(q) && !s.pub.toLowerCase().includes(q)) return;
+        if (!map.has(k)) map.set(k, {name:s.name, ver:s.ver, pub:s.pub, comp:s.comp, machine:0, user:0, hosts:new Set()});
+        const rec = map.get(k);
+        if (s.scope === "machine") rec.machine++; else rec.user++;
+        rec.hosts.add(d.hostname);
+      });
+    });
+    const list = [...map.values()].sort((a,b) => a.name.localeCompare(b.name) || b.ver.localeCompare(a.ver, undefined, {numeric:true}));
+    renderTopbar(list.length);
+    document.getElementById("previewBar").style.display = "none";
+    document.getElementById("content").innerHTML = `<div class="ng-table-wrap">
+      <table class="ng-grid">
+        <thead><tr><th class="nosort">Application</th><th class="nosort">Version</th><th class="nosort">Publisher</th><th class="nosort">Machine</th><th class="nosort">Per-User</th><th class="nosort">Devices</th></tr></thead>
+        <tbody>${list.length ? list.map((r,i) => `<tr tabindex="0" class="${list[i-1]?.name === r.name ? "same-app" : ""}" data-sw-name="${esc(r.name)}" data-sw-ver="${esc(r.ver)}" title="Show matching devices">
+          <td><strong>${esc(r.name)}</strong>${r.comp?` <span class="pill">runtime</span>`:""}</td>
+          <td>${esc(r.ver)}</td>
+          <td>${esc(r.pub)}</td>
+          <td>${r.machine || "—"}</td>
+          <td>${r.user ? `<span class="pill accent">${r.user}</span>` : "—"}</td>
+          <td><span class="pill ng-pill-link"><span>${r.hosts.size} device${r.hosts.size===1?"":"s"}</span>${icons.chevRight}</span></td>
+        </tr>`).join("") : `<tr><td colspan="6" class="ng-empty">No software matches your search.</td></tr>`}</tbody>
+      </table>
+    </div>`;
+    renderStatusbar();
+  }
+
+  function renderUsers() {
+    const usersSet = new Set();
+    devices.forEach(d => d.profiles.forEach(p => { if (!p.ignored) usersSet.add(p.u); }));
+    const users = [...usersSet].filter(u => u.toLowerCase().includes(state.search.trim().toLowerCase())).sort();
+    if (!users.includes(state.selectedUser)) state.selectedUser = users[0];
+    const u = state.selectedUser;
+    const matches = devices.filter(d => d.profiles.some(p => p.u === u));
+    const userApps = [];
+    matches.forEach(d => d.software.filter(s => s.scope === "user" && s.user === u).forEach(s => userApps.push({host:d.hostname, ...s})));
+
+    renderTopbar(users.length);
+    if (!users.length) {
+      document.getElementById("content").innerHTML = '<div class="ng-empty">No matching accounts.</div>';
+      renderStatusbar();
+      return;
+    }
+    document.getElementById("previewBar").style.display = "none";
+    document.getElementById("content").innerHTML = `<div class="ng-pad">
+      <div class="ng-panel">
+        <div class="ng-panel-hdr ng-geo"><span>Accounts</span></div>
+        <div class="ng-panel-body" style="display:flex;gap:6px;flex-wrap:wrap;max-height:108px;overflow:auto">
+          ${users.map(name => `<button type="button" class="ng-btn${name===u?" active":""}" data-pick-user="${esc(name)}">${esc(name.replace("EXAMPLE\\",""))}</button>`).join("")}
+        </div>
+      </div>
+      <div class="ng-panel">
+        <div class="ng-panel-hdr ng-geo"><span>Devices Used by ${esc(u)}</span><span class="ng-panel-hdr-sub">${matches.length} device${matches.length===1?"":"s"}</span></div>
+        <div class="ng-table-wrap"><table class="ng-grid">
+          <thead><tr><th class="nosort">Hostname</th><th class="nosort">Location</th><th class="nosort">Role</th><th class="nosort">Last Use</th><th class="nosort">Logons</th><th class="nosort">Primary?</th></tr></thead>
+          <tbody>${matches.map(d => {
+            const p = d.profiles.find(x => x.u === u);
+            const prim = (d.primaryOverride || d.primaryUser) === u;
+            return `<tr data-open-dev="${d.id}"><td><strong>${esc(d.hostname)}</strong></td><td>${esc(d.building)} · ${esc(d.room||"—")}</td><td>${esc(d.role)}</td><td>${p.lastUse}</td><td>${p.logons}</td><td>${prim?`<span class="pill ok">Primary</span>`:`<span class="pill">Secondary</span>`}</td></tr>`;
+          }).join("")}</tbody>
+        </table></div>
+      </div>
+      <div class="ng-panel" style="margin-bottom:0">
+        <div class="ng-panel-hdr ng-geo"><span>Per-User Software (${esc(u)})</span></div>
+        <div class="ng-table-wrap"><table class="ng-grid">
+          <thead><tr><th class="nosort">Device</th><th class="nosort">Application</th><th class="nosort">Version</th></tr></thead>
+          <tbody>${userApps.length ? userApps.map(a=>`<tr><td>${esc(a.host)}</td><td><strong>${esc(a.name)}</strong></td><td>${esc(a.ver)}</td></tr>`).join("") : `<tr><td colspan="3" class="ng-empty">No per-user installs recorded for this account.</td></tr>`}</tbody>
+        </table></div>
+      </div>
+    </div>`;
+    renderStatusbar(`User lookup: ${u}`);
+  }
+
+  function renderNetwork() {
+    const sel = switchPorts.find(p => p.p === state.selectedPort) || switchPorts[0];
+    const dev = sel.devId ? devices.find(d => d.id === sel.devId) : null;
+    const fillFor = p => p.state === "up" ? "#22c55e" : p.state === "warn" ? "#f59e0b" : p.state === "disabled" ? "#cbd5e1" : "#f8fafc";
+
+    const rowA = switchPorts.slice(0, 12);
+    const rowB = switchPorts.slice(12);
+    const drawPort = (p, x, y) => `<g tabindex="0" role="button" aria-label="Port ${p.p}, ${p.state}" aria-pressed="${p.p===sel.p}" class="ng-port${p.p===state.selectedPort?" selected":""}" data-port="${p.p}" transform="translate(${x},${y})">
+      <rect class="jack" width="28" height="22" rx="2" fill="${fillFor(p)}"/>
+      <text x="14" y="14" text-anchor="middle" font-size="10" font-weight="700" fill="${p.state==="up"?"#052e16":"#1e293b"}">${p.p}</text>
+      ${p.poe ? `<circle cx="24" cy="4" r="2.2" fill="#1d4ed8"/>` : ""}
+    </g>`;
+
+    renderTopbar();
+    document.getElementById("previewBar").style.display = "none";
+    document.getElementById("content").innerHTML = `<div class="ng-pad">
+      <div class="ng-panel">
+        <div class="ng-panel-hdr ng-geo"><span>SW-HS-MDF-1 — Aruba 5412R zl2</span><span class="ng-panel-hdr-sub">SNMPv3</span></div>
+        <div class="ng-panel-body">
+          <div class="ng-chassis">
+            <svg width="454" height="72" viewBox="0 0 454 72" role="group" aria-label="Switch chassis port status">
+              <text x="4" y="21" font-size="10" font-weight="700" fill="var(--ng-ink-2)">Mod A</text>
+              ${rowA.map((p,i) => drawPort(p, 46 + i*33, 6)).join("")}
+              <text x="4" y="56" font-size="10" font-weight="700" fill="var(--ng-ink-2)">Mod B</text>
+              ${rowB.map((p,i) => drawPort(p, 46 + i*33, 41)).join("")}
+            </svg>
+          </div>
+          <div class="ng-legend">
+            <span><i class="ng-lbox" style="background:#22c55e"></i>Link Up</span>
+            <span><i class="ng-lbox" style="background:#f59e0b"></i>Warning / Errors</span>
+            <span><i class="ng-lbox" style="background:#f8fafc"></i>No Link</span>
+            <span><i class="ng-lbox" style="background:#cbd5e1"></i>Disabled</span>
+            <span><i class="ng-lbox" style="background:#1d4ed8;border-radius:50%"></i>PoE Active</span><strong>Selected: ${sel.p}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="ng-two-col">
+        <div class="ng-panel" style="margin-bottom:0">
+          <div class="ng-panel-hdr ng-geo"><span>Port ${sel.p} Details</span><span class="ng-panel-hdr-sub">VLAN ${sel.vlan} · ${sel.speed}</span></div>
+          <table class="ng-kv">
+            <tr><th>Link State</th><td><span class="pill ${sel.state==="up"?"ok":sel.state==="warn"?"warn":""}">${sel.state}</span>${sel.poe?" · PoE":""}</td></tr>
+            <tr><th>Learned MAC</th><td class="mono">${esc(sel.mac || "—")}</td></tr>
+            <tr><th>Matched Device</th><td>${dev ? `<button type="button" class="ng-btn" data-open-dev="${dev.id}"><span>Open ${esc(dev.hostname)}</span>${icons.chevRight}</button>` : esc(sel.note)}</td></tr>
+            <tr><th>Notes</th><td>${esc(sel.note)}</td></tr>
+          </table>
+        </div>
+        <div class="ng-panel" style="margin-bottom:0">
+          <div class="ng-panel-hdr ng-geo"><span>Ruckus SmartZone AP Clients</span></div>
+          <div class="ng-table-wrap"><table class="ng-grid">
+            <thead><tr><th class="nosort">AP</th><th class="nosort">SSID</th><th class="nosort">Matched Host</th><th class="nosort">RSSI</th></tr></thead>
+            <tbody>
+              <tr data-open-dev="dev-07"><td>AP-HS-119</td><td>Staff</td><td><strong>HS-MEDIA-02</strong></td><td>-52 dBm</td></tr>
+              <tr data-open-dev="dev-10"><td>AP-MS-LIB1</td><td>Staff</td><td><strong>MS-LIB-03</strong></td><td>-61 dBm</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+      </div>
+    </div>`;
+    renderStatusbar(`Selected port ${sel.p}`);
+  }
+
+  function renderSettings() {
+    renderTopbar();
+    document.getElementById("previewBar").style.display = "none";
+    document.getElementById("content").innerHTML = `<div class="ng-pad">
+      <div class="ng-panel">
+        <div class="ng-panel-hdr ng-geo"><span>Subnets &amp; Locations</span></div>
+        <div class="ng-table-wrap"><table class="ng-grid">
+          <thead><tr><th class="nosort">CIDR</th><th class="nosort">VLAN</th><th class="nosort">Building</th><th class="nosort">Label</th></tr></thead>
+          <tbody>${subnets.map(s=>`<tr><td class="mono">${s.cidr}</td><td>${s.vlan}</td><td>${esc(s.bldg)}</td><td>${esc(s.label)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </div>
+      <div class="ng-two-col">
+        <div class="ng-panel" style="margin-bottom:0">
+          <div class="ng-panel-hdr ng-geo"><span>Agent Tokens</span></div>
+          <div class="ng-table-wrap"><table class="ng-grid">
+            <thead><tr><th class="nosort">Label</th><th class="nosort">Prefix</th><th class="nosort">Last Used</th><th class="nosort"></th></tr></thead>
+            <tbody>${tokens.map(t=>`<tr><td>${esc(t.label)}</td><td class="mono">${t.prefix}</td><td>${t.lastUsed}</td><td><button type="button" class="ng-btn" data-rotate-tok="${t.id}">Rotate</button></td></tr>`).join("")}</tbody>
+          </table></div>
+        </div>
+        <div class="ng-panel" style="margin-bottom:0">
+          <div class="ng-panel-hdr ng-geo"><span>Retention &amp; Ignored Users</span></div>
+          <table class="ng-kv">
+            <tr><th>Past 7 days</th><td>Keep all check-ins</td></tr>
+            <tr><th>7–30 days</th><td>1 snapshot / day / device</td></tr>
+            <tr><th>30 days–2 years</th><td>1 snapshot / week / device</td></tr>
+            <tr><th>Ignored Users</th><td>${ignoredUsers.map(u=>`<span class="pill">${esc(u)}</span>`).join(" ")}</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>`;
+    renderStatusbar();
+  }
+
+  function render() {
+    renderTree();
+    if (state.view !== "detail") state.returnView = state.view;
+    if (state.view === "overview") renderOverview();
+    else if (state.view === "devices") renderDevices();
+    else if (state.view === "detail") renderDetail();
+    else if (state.view === "software") renderSoftware();
+    else if (state.view === "users") renderUsers();
+    else if (state.view === "network") renderNetwork();
+    else if (state.view === "settings") renderSettings();
+  }
+
+  function exportDevices() {
+    const rows = [...document.querySelectorAll("#content table tr")].filter(row => !row.querySelector(".ng-empty"));
+    const csv = rows.map(row => [...row.cells].map(cell => {
+      const value = cell.innerText.trim().replace(/^[=+@-]/, "'$&").replaceAll('"', '""');
+      return '"' + value + '"';
+    }).join(",")).join("\r\n");
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([csv], {type:"text/csv;charset=utf-8"}));
+    link.download = "netgather-devices.csv";
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  }
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && e.target.type === "search") {
+      e.preventDefault();
+      e.target.value = "";
+      e.target.dispatchEvent(new Event("input", {bubbles:true}));
+    }
+    if (e.key !== "Enter") return;
+    if (e.target.matches("[data-port], [data-sw-name]")) {
+      e.target.dispatchEvent(new MouseEvent("click", {bubbles:true}));
+    } else if (state.view === "devices" && (e.target === document.body || e.target.id === "mainSearch")) {
+      document.getElementById("openDetailBtn").click();
+    }
+  });
+
+  // ---- Events ----
+  const app = document.getElementById("app");
+  const themePop = document.getElementById("themePop");
+  const themeLabels = {sapphire:"Sapphire",jamon:"Jamón",pine:"Pine",carbon:"Carbon",infrared:"Infrared",glacier:"Glacier"};
+
+  function setTheme(t) {
+    app.setAttribute("data-theme", t);
+    document.getElementById("themeName").textContent = themeLabels[t] || t;
+    document.querySelectorAll(".ng-theme-opt").forEach(b => b.classList.toggle("active", b.dataset.themeVal === t));
+  }
+  setTheme("sapphire");
+
+  document.getElementById("themeBtn").addEventListener("click", e => {
+    e.stopPropagation();
+    themePop.classList.toggle("open");
+  });
+  themePop.addEventListener("click", e => {
+    const b = e.target.closest("[data-theme-val]");
+    if (b) { setTheme(b.dataset.themeVal); themePop.classList.remove("open"); }
+  });
+  document.addEventListener("click", e => {
+    if (!e.target.closest("#themePop") && !e.target.closest("#themeBtn")) themePop.classList.remove("open");
+  });
+
+  document.getElementById("treeFilter").addEventListener("input", e => {
+    state.treeFilter = e.target.value;
+    renderTree();
+  });
+
+  document.getElementById("treeNav").addEventListener("click", e => {
+    const grp = e.target.closest("[data-toggle-grp]");
+    if (grp) {
+      const id = grp.dataset.toggleGrp;
+      if (state.collapsed.has(id)) state.collapsed.delete(id); else state.collapsed.add(id);
+      renderTree();
+      return;
+    }
+    const item = e.target.closest("[data-nav-type]");
+    if (!item) return;
+    state.search = "";
+    if (item.dataset.navType === "view") {
+      state.view = item.dataset.navVal;
+      state.swFilterExact = null;
+    } else {
+      state.view = "devices";
+      state.collection = item.dataset.navVal;
+      state.swFilterExact = null;
+    }
+    render();
+  });
+
+  document.getElementById("topbar").addEventListener("input", e => {
+    if (e.target.id === "mainSearch") {
+      const pos = e.target.selectionStart;
+      state.search = e.target.value;
+      render();
+      const inp = document.getElementById("mainSearch");
+      if (inp) { inp.focus(); inp.setSelectionRange(pos, pos); }
+    }
+  });
+
+  document.getElementById("topbar").addEventListener("click", e => {
+    if (e.target.closest("#backBtn")) { state.view = state.returnView || "devices"; render(); }
+    else if (e.target.closest("#openDetailBtn")) { state.view = "detail"; state.detailTab = "summary"; render(); }
+    else if (e.target.closest("#exportCsvBtn")) { exportDevices(); }
+    else if (e.target.closest("#toggleCompBtn")) { state.swHideComp = !state.swHideComp; render(); }
+    else if (e.target.closest("#clearSwFilter")) { state.swFilterExact = null; render(); }
+  });
+
+  document.getElementById("previewBar").addEventListener("click", e => {
+    if (e.target.closest("#openDetailInline")) { state.view = "detail"; state.detailTab = "summary"; render(); }
+  });
+
+  document.getElementById("content").addEventListener("click", e => {
+    const sortTh = e.target.closest("th[data-sort]");
+    if (sortTh) {
+      const k = sortTh.dataset.sort;
+      if (state.sortKey === k) state.sortDir *= -1; else { state.sortKey = k; state.sortDir = 1; }
+      render();
+      return;
+    }
+    const devRow = e.target.closest("tr[data-dev-id]");
+    if (devRow) {
+      state.selectedId = devRow.dataset.devId;
+      document.querySelector("tr.selected")?.classList.remove("selected");
+      devRow.classList.add("selected");
+      updateSelection(devices);
+      return;
+    }
+    const openDev = e.target.closest("[data-open-dev]");
+    if (openDev) {
+      state.returnView = state.view;
+      state.selectedId = openDev.dataset.openDev;
+      state.view = "detail";
+      state.detailTab = "summary";
+      render();
+      return;
+    }
+    const jump = e.target.closest("[data-jump]");
+    if (jump) { state.search = ""; state.view = "devices"; state.collection = jump.dataset.jump; state.swFilterExact = null; render(); return; }
+    const goView = e.target.closest("[data-go-view]");
+    if (goView) { state.search = ""; state.view = goView.dataset.goView; state.swFilterExact = null; render(); return; }
+    const dtab = e.target.closest("[data-dtab]");
+    if (dtab) { state.detailTab = dtab.dataset.dtab; render(); return; }
+    const dsw = e.target.closest("[data-dsw-scope]");
+    if (dsw) { state.swScope = dsw.dataset.dswScope; render(); return; }
+    if (e.target.closest("#dToggleComp")) { state.swHideComp = !state.swHideComp; render(); return; }
+    const swRow = e.target.closest("tr[data-sw-name]");
+    if (swRow) {
+      state.swFilterExact = { name: swRow.dataset.swName, ver: swRow.dataset.swVer };
+      state.view = "devices";
+      state.collection = "all";
+      state.search = "";
+      render();
+      return;
+    }
+    const pu = e.target.closest("[data-pick-user]");
+    if (pu) { state.selectedUser = pu.dataset.pickUser; render(); return; }
+    const port = e.target.closest("[data-port]");
+    if (port) { state.selectedPort = port.dataset.port; render(); return; }
+    const rot = e.target.closest("[data-rotate-tok]");
+    if (rot) {
+      const t = tokens.find(x => x.id === rot.dataset.rotateTok);
+      t.prefix = "ng_live_" + Math.random().toString(16).slice(2, 6) + "…";
+      t.lastUsed = "just rotated";
+      toast(`Rotated token "${t.label}"`);
+      render();
+    }
+  });
+
+  document.getElementById("content").addEventListener("dblclick", e => {
+    const devRow = e.target.closest("tr[data-dev-id]");
+    if (devRow) {
+      state.selectedId = devRow.dataset.devId;
+      state.view = "detail";
+      state.detailTab = "summary";
+      render();
+    }
+  });
+
+  document.getElementById("content").addEventListener("submit", e => {
+    if (e.target.id === "editMetaForm") {
+      e.preventDefault();
+      const d = devices.find(x => x.id === state.selectedId);
+      const fd = new FormData(e.target);
+      d.roleOverride = fd.get("role") || null;
+      d.role = d.roleOverride || d.detectedRole;
+      d.retired = fd.has("retired");
+      d.status = d.retired ? "retired" : d.lastStatus;
+      d.room = fd.get("room").trim();
+      d.primaryOverride = fd.get("primaryOverride").trim() || null;
+      d.owner = fd.get("owner").trim();
+      d.notes = fd.get("notes").trim();
+      toast(`Saved metadata for ${d.hostname}`);
+      state.detailTab = "summary";
+      render();
+    }
+  });
+
+  function syncWindowHeight() {
+    const body = document.querySelector(".ng-body");
+    const sb = document.getElementById("statusbar");
+    if (!body || !sb) return;
+    // Detect standalone browser window (not embedded iframe)
+    const isStandalone = (window.self === window.top) && window.innerWidth > 600 && window.innerHeight > 700;
+    app.classList.toggle("ng-standalone", isStandalone);
+    if (isStandalone) {
+      const target = Math.max(660, window.innerHeight - sb.offsetHeight);
+      body.style.height = target + "px";
+    } else {
+      body.style.height = "";
+    }
+  }
+  window.addEventListener("resize", syncWindowHeight);
+
+  render();
+  syncWindowHeight();
+})();
+</script>
+</body>
+</html>

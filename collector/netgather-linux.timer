@@ -1,0 +1,11 @@
+[Unit]
+Description=Run NetGather Linux inventory check-in every 6 hours
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=6h
+RandomizedDelaySec=15m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

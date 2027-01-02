@@ -1,0 +1,16 @@
+.git
+.gitignore
+data
+*.db
+*.db-wal
+*.db-shm
+.env
+*.env
+docs
+collector
+README.md
+compose.yaml
+compose.example.yaml
+Dockerfile
+frontend/node_modules
+internal/web/static/spa

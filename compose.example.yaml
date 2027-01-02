@@ -1,0 +1,66 @@
+# Example Docker Compose configuration for NetGather.
+# Do not publish host ports directly; attach only to your reverse proxy network.
+# Build locally (`docker build -t netgather:local .`) or point `image:` at your registry.
+services:
+  netgather:
+    build: .
+    # image: ghcr.io/wesleydeal/netgather:REPLACE_WITH_TAG
+    restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    environment:
+      NETGATHER_LISTEN_ADDR: ":8080"
+      NETGATHER_DB_PATH: "/data/netgather.db"
+      NETGATHER_PROXY_SECRET: "${NETGATHER_PROXY_SECRET:?required}"
+      NETGATHER_PROXY_AUTH_HEADER: "X-Proxy-Auth"
+      NETGATHER_PROXY_EMAIL_HEADER: "X-Auth-Email"
+      NETGATHER_ALLOWED_ADMINS: "${NETGATHER_ALLOWED_ADMINS:?required}"
+      NETGATHER_INGEST_RFC1918_ONLY: "true"
+      NETGATHER_TRUST_PROXY_HOPS: "1"
+      NETGATHER_BOOTSTRAP_INGEST_TOKEN: "${NETGATHER_BOOTSTRAP_INGEST_TOKEN:-}"
+      # Optional read-only API token (min 24 chars)
+      # NETGATHER_READ_API_TOKEN: "${NETGATHER_READ_API_TOKEN:-}"
+      # Optional SNMPv3 / Ruckus SmartZone polling (see docs/NETWORK_POLLING.md)
+      # NETGATHER_NET_POLL_INTERVAL_MINUTES: "10"
+      # NETGATHER_SNMP_VERSION: "3"
+      # NETGATHER_SNMP_USER: ""
+      # NETGATHER_SNMP_AUTH_PROTO: "SHA"
+      # NETGATHER_SNMP_AUTH_PASS: ""
+      # NETGATHER_SNMP_PRIV_PROTO: "AES"
+      # NETGATHER_SNMP_PRIV_PASS: ""
+      # NETGATHER_SZ_USER: ""
+      # NETGATHER_SZ_PASS: ""
+      # NETGATHER_SZ_API_VERSION: "v9_1"
+      # NETGATHER_SZ_INSECURE_SKIP_VERIFY: "false"
+      # Optional Microsoft Entra ID / Intune sync
+      # NETGATHER_INTUNE_TENANT_ID: ""
+      # NETGATHER_INTUNE_CLIENT_ID: ""
+      # NETGATHER_INTUNE_CLIENT_SECRET: ""
+      # NETGATHER_INTUNE_POLL_INTERVAL_MINUTES: "30"
+    volumes:
+      - netgather_data:/data
+    tmpfs:
+      - /tmp
+    networks:
+      - netgather_frontend
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 256M
+          pids: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  netgather_data:
+
+networks:
+  netgather_frontend:
+    external: true
